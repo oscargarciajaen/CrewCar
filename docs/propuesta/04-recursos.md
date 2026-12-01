@@ -23,7 +23,6 @@ Cada módulo tiene una persona responsable y otra de apoyo. El responsable lo ll
 | Usuarios y perfiles | Registro, inicio de sesión y perfiles de usuario. | Oscar | Ismael |
 | Catálogo y anuncios | Publicación, consulta y búsqueda de recambios con filtros técnicos. | Gonzalo | Laura |
 | Mensajería | Comunicación privada entre compradores y vendedores. | Gonzalo | Oscar |
-| Moderación con IA | Análisis de las conversaciones y registro de avisos de posible fraude. | Oscar | Laura |
 | Base de datos | Almacenamiento y organización de usuarios, anuncios, conversaciones y avisos. | Laura | Ismael |
 | Pruebas y despliegue | Comprobación del MVP y publicación de la aplicación. | Ismael | Gonzalo |
 
