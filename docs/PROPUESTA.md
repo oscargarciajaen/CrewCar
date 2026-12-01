@@ -4,7 +4,7 @@
 Qué es: Es una aplicación web móvil que se utiliza para conectar a particulares, aficionados al motor y profesionales para la compraventa, intercambio o localización de piezas y recambios de coche.
 
 Incluye:
-- Mensajería directa entre usuarios, supervisada por una inteligencia artificial que analiza las conversaciones en segundo plano para detectar fraudes, discusiones o lenguaje inapropiado y emitir alertas automáticas a los administradores.
+- Mensajería directa entre usuarios.
 - Catálogo categorizado de piezas con filtros avanzados por marca, modelo y año.
 - Sistema de alertas automáticas para piezas difíciles de encontrar.
 ## Fase 1 · El problema
@@ -58,8 +58,7 @@ El **MVP (Producto Mínimo Viable)** se centrará en ofrecer las funcionalidades
 - Publicación de anuncios de recambios con sus características técnicas.
 - Búsqueda de piezas mediante filtros por marca, modelo, año y referencia.
 - Mensajería privada entre compradores y vendedores.
-- Supervisión de las conversaciones mediante inteligencia artificial para detectar posibles fraudes y generar avisos para moderación.
-
+  
 Como funcionalidades adicionales, se prevé incorporar alertas de stock, perfiles con valoraciones y un panel de moderación para gestionar las incidencias detectadas. Estas características se desarrollarán después de completar las funciones esenciales del MVP.
 
 ### Viabilidad y recursos
@@ -86,7 +85,7 @@ En esta fase definimos qué queremos conseguir y hasta dónde vamos a llegar. Fi
 | Encontrar una pieza compatible con los filtros técnicos en menos de 2 minutos | Tiempo hasta encontrar la pieza | Al menos 4 de 5 personas lo logran | Prueba cronometrada con 5 personas ajenas al equipo |
 | Mostrar correctamente la ubicación de los usuarios en el mapa de Google Maps | Perfiles que aparecen en su ubicación correcta | Al menos 9 de 10 cuentas bien ubicadas | Demo con 10 cuentas de prueba en distintas direcciones |
 | Abrir un chat con otro usuario desde el mapa a la primera y sin ayuda | Usuarios que completan el flujo sin equivocarse de pantalla | Al menos 4 de 5 usuarios (80 %) | Observación de 5 personas ajenas al equipo usando la app por primera vez |
-| Detectar intentos de estafa en el chat y generar el aviso para moderación | Mensajes fraudulentos detectados y falsos avisos | Al menos 8 de 10 fraudulentos detectados y como máximo 2 falsos avisos en 10 mensajes normales | Guion de 20 mensajes simulados (pago adelantado por Bizum, pago externo, insultos) en una demo |
+
 
 ### Alcance
 * **MVP:** El recorrido del MVP y la priorización MoSCoW están desarrollados en la Fase 2. El mapa de usuarios forma parte del proyecto y sirve para localizar vendedores cercanos y abrir un chat con ellos.
@@ -106,10 +105,9 @@ En esta fase definimos qué queremos conseguir y hasta dónde vamos a llegar. Fi
 
 ### Ampliaciones futuras
 Ordenadas como hoja de ruta, de lo primero que haríamos a lo último:
-1. **Panel activo de moderación:** interfaz para que los administradores gestionen los avisos e incidencias generados por la IA.
-2. **Alertas de stock:** aviso automático cuando se publique una pieza que coincida con una búsqueda guardada.
-3. **Pasarela de pago:** retención del dinero hasta comprobar la recepción y compatibilidad de la pieza.
-4. **Verificación técnica por bastidor (VIN):** decodificación automática de los datos del vehículo.
+1. **Alertas de stock:** aviso automático cuando se publique una pieza que coincida con una búsqueda guardada.
+2. **Pasarela de pago:** retención del dinero hasta comprobar la recepción y compatibilidad de la pieza.
+3. **Verificación técnica por bastidor (VIN):** decodificación automática de los datos del vehículo.
 
 ## Fase 4 · ¿Con qué y con quién?
 
