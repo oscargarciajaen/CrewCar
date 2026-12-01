@@ -12,7 +12,7 @@ El problema principal que busca solucionar esta plataforma es la fragmentación,
 - Una constante incertidumbre sobre la compatibilidad real de las piezas.
 - Un elevado riesgo de fraudes o tratos conflictivos durante la negociación, por falta de supervisión especializada.
 
-Esta plataforma elimina las barreras técnicas y de desconfianza al centralizar la oferta y demanda de piezas bajo un catálogo estructurado y un entorno de negociación seguro y supervisado por IA.
+Esta plataforma elimina las barreras técnicas y de desconfianza al centralizar la oferta y demanda de piezas bajo un catálogo estructurado.
 
 ### ¿A quién afecta?
 Este problema afecta principalmente a cuatro perfiles:
@@ -78,10 +78,8 @@ El problema se traduce en tiempo muerto, frustración y riesgo económico en la 
 ## 3. Casos de uso principales
 - **Búsqueda técnica avanzada:** filtrar piezas por marca, modelo, año, categoría mecánica y código **OEM** o referencia.
 - **Creación de alertas de stock:** activar una alerta personalizada para piezas difíciles o descatalogadas, que avise al usuario en cuanto alguien publique el recambio.
-- **Negociación asistida y segura:** conversar por mensajería integrada, donde la IA analiza en segundo plano indicios de estafa (solicitudes de pagos externos, comportamientos sospechosos o lenguaje agresivo) y alerta al equipo de moderación.
 - **Verificación de fiabilidad:** consultar el perfil de vendedores o compradores, con historial de transacciones, valoraciones y sellos de confianza.
-- **Panel de moderación activo:** los administradores reciben avisos prioritarios generados por la IA para intervenir o mediar en incidencias antes de que se consume un fraude o un conflicto grave.
-
+  
 ## 4. Competidores
 
 1. **Wallapop / Milanuncios:** portales de compraventa generalistas con gran volumen de usuarios, pero sin categorización técnica para mecánica, con filtros deficientes para compatibilidad y sin moderación activa en tiempo real contra fraudes en chats.
@@ -89,7 +87,7 @@ El problema se traduce en tiempo muerto, frustración y riesgo económico en la 
 3. **RecambioVerde / EcoOpArts:** plataformas de desguaces homologados (CAT). Ofrecen piezas usadas y verificadas, pero excluyen el trato, la compraventa o el intercambio directo entre particulares, aficionados y restauradores independientes.
 
 ### Nuestro valor diferencial
-La combinación de un marketplace vertical especializado en piezas (con filtros exhaustivos de compatibilidad y sistema de alertas de piezas escasas) junto a una capa de seguridad basada en IA que audita las conversaciones en segundo plano para prevenir fraudes, malas prácticas y agresiones en tiempo real.
+La combinación de un marketplace vertical especializado en piezas (con filtros exhaustivos de compatibilidad y sistema de alertas de piezas escasas).
 
 ## 5. Propuesta de valor
 
@@ -101,8 +99,8 @@ El usuario puede buscar recambios específicos utilizando filtros avanzados por 
 ### Elementos clave
 - **Cliente ideal:** propietarios de coches, aficionados al motor, restauradores de clásicos y mecánicos independientes que necesitan repuestos específicos, usados o descatalogados y valoran la seguridad y la precisión técnica.
 - **Problema:** encontrar piezas de recambio compatibles en plataformas generalistas es lento, frustrante y expone a los usuarios a estafas, incompatibilidades y negociaciones conflictivas.
-- **Solución o resultado:** un marketplace estructurado que permite localizar recambios con precisión de ficha técnica, automatizar avisos para piezas escasas y negociar con tranquilidad en un entorno protegido por IA.
-- **Diferenciador:** la especialización automotriz con catálogo técnico, combinada con la supervisión inteligente de las conversaciones por IA para garantizar tratos seguros y alertas automáticas a moderadores.
-
+- **Solución o resultado:** un marketplace estructurado que permite localizar recambios con precisión de ficha técnica y automatizar avisos para piezas escasas.
+- **Diferenciador:** la especialización automotriz con catálogo técnico
+  
 ### Resumen
 Una solución integral que optimiza la compraventa de recambios eliminando las búsquedas infructuosas y el riesgo de fraude, y permite a los apasionados del motor y a los conductores resolver sus averías o completar sus proyectos con total confianza y agilidad.
