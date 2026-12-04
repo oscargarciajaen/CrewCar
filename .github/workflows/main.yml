@@ -1,0 +1,82 @@
+name: Pull request tests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  tests:
+    name: ${{ matrix.project }} tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: Client
+            working-directory: client
+          - project: Server
+            working-directory: server
+
+    defaults:
+      run:
+        working-directory: ${{ matrix.working-directory }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: ${{ matrix.working-directory }}/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        id: tests
+        continue-on-error: true
+        run: npm test -- --reporter=verbose 2>&1 | tee "$RUNNER_TEMP/test-output.log"
+
+      - name: Comment test failure on pull request
+        if: steps.tests.outcome == 'failure' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        env:
+          PROJECT: ${{ matrix.project }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TEST_OUTPUT_PATH: ${{ runner.temp }}/test-output.log
+        with:
+          script: |
+            const fs = require('node:fs');
+            const project = process.env.PROJECT;
+            const output = fs.readFileSync(process.env.TEST_OUTPUT_PATH, 'utf8');
+            const limit = 50000;
+            const excerpt = output.length > limit
+              ? `${output.slice(0, limit)}\n… (salida truncada)`
+              : output;
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: [
+                `Las pruebas unitarias de **${project}** han fallado.`,
+                '',
+                'Los tests fallidos y su error son:',
+                '',
+                '```text',
+                excerpt,
+                '```',
+                '',
+                `[Ver ejecución completa](${process.env.RUN_URL})`,
+              ].join('\n'),
+            });
+
+      - name: Fail the check when tests fail
+        if: always() && steps.tests.outcome == 'failure'
+        run: exit 1
