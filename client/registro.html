@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registrarse - CrewCar</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        background-color: #E8F0FF;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #1B1B1E;
+      }
+
+      /* Foto de perfil */
+      .profile-picture {
+        width: 100px;
+        height: 100px;
+        background-color: #1B1B1E;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 14px;
+        text-align: center;
+        margin-bottom: 8px;
+        box-shadow: 0 2px 4px rgba(27, 27, 30, 0.15);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .profile-picture img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none;
+      }
+
+      .profile-picture span.placeholder {
+        display: block;
+      }
+
+      .profile-picture.has-image span.placeholder {
+        display: none;
+      }
+
+      .profile-picture.has-image img {
+        display: block;
+      }
+
+      .add-photo-text {
+        font-size: 14px;
+        color: #1B1B1E;
+        margin-bottom: 24px;
+        cursor: pointer;
+        text-decoration: underline;
+      }
+
+      /* Input de archivo oculto */
+      #foto-input {
+        display: none;
+      }
+
+      /* Tarjeta de registro */
+      .card {
+        background-color: #C7CCDB;
+        border-radius: 12px;
+        padding: 32px 24px;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 4px 12px rgba(27, 27, 30, 0.08);
+      }
+
+      /* Título con líneas laterales */
+      .title-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 24px;
+        width: 100%;
+      }
+
+      .title-line {
+        flex: 1;
+        height: 1px;
+        background-color: #C7CCDB;
+      }
+
+      .title-text {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1B1B1E;
+        white-space: nowrap;
+      }
+
+      /* Campos de formulario */
+      .form-group {
+        margin-bottom: 16px;
+        position: relative;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 14px;
+        color: #1B1B1E;
+        margin-bottom: 6px;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 10px 14px;
+        font-size: 14px;
+        border: 1px solid #1B1B1E;
+        border-radius: 8px;
+        background-color: #E8F0FF;
+        color: #1B1B1E;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: #0B57D0;
+        background-color: #fff;
+      }
+
+      .form-input.error {
+        border-color: #dc2626;
+      }
+
+      /* Mensajes de error */
+      .error-message {
+        color: #dc2626;
+        font-size: 12px;
+        margin-top: 4px;
+        display: none;
+      }
+
+      .error-message.visible {
+        display: block;
+      }
+
+      /* Estado de carga / respuesta del servidor */
+      .status-message {
+        font-size: 14px;
+        margin-top: 16px;
+        text-align: center;
+        display: none;
+      }
+
+      .status-message.visible {
+        display: block;
+      }
+
+      .status-message.success {
+        color: #15803d;
+      }
+
+      .status-message.error {
+        color: #dc2626;
+      }
+
+      /* Botón */
+      .confirm-button {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #fff;
+        background-color: #0B57D0;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 8px;
+      }
+
+      .confirm-button:hover {
+        background-color: #0a4db8;
+      }
+
+      .confirm-button:active {
+        background-color: #0943a1;
+      }
+
+      .confirm-button:disabled {
+        background-color: #93c5fd;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="profile-picture" id="profile-picture" role="button" tabindex="0" aria-label="Seleccionar foto de perfil">
+      <img id="profile-img" alt="Foto de perfil" />
+      <span class="placeholder">Img de perfil</span>
+    </div>
+    <div class="add-photo-text" id="add-photo-text">Añadir Foto</div>
+    <input type="file" id="foto-input" accept="image/*" />
+
+    <div class="card">
+      <div class="title-wrapper">
+        <div class="title-line"></div>
+        <span class="title-text">Registrarse</span>
+        <div class="title-line"></div>
+      </div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label class="field-label" for="username">Nombre de Usuario</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-input"
+            maxlength="20"
+            placeholder=""
+          />
+          <span class="error-message" id="username-error">
+            Máximo 20 caracteres. Solo letras, números, puntos y barras bajas.
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="password">Contraseña</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-input"
+            placeholder=""
+          />
+          <span class="error-message" id="password-error">
+            Mínimo 8 caracteres: al menos una mayúscula, una minúscula, un número y un carácter especial.
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="confirm-password"
+            >Repetir contraseña</label
+          >
+          <input
+            type="password"
+            id="confirm-password"
+            name="confirm-password"
+            class="form-input"
+            placeholder=""
+          />
+          <span class="error-message" id="confirm-password-error">
+            Las contraseñas deben coincidir.
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="email">Correo Electrónico</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-input"
+            placeholder=""
+          />
+          <span class="error-message" id="email-error">
+            Ingresa un correo electrónico válido.
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="phone">Número de Teléfono</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            class="form-input"
+            placeholder=""
+          />
+          <span class="error-message" id="phone-error">
+            Ingresa un número de teléfono válido.
+          </span>
+        </div>
+
+        <button type="submit" class="confirm-button">Confirmar</button>
+      </form>
+
+      <div class="status-message" id="status-message"></div>
+    </div>
+
+    <script type="module">
+      import bcrypt from 'bcryptjs';
+      import {
+        validateUsername,
+        validatePassword,
+        validateConfirmPassword,
+        validateEmail,
+        validatePhone,
+      } from './src/validation.js';
+
+      // --- Gestión de foto de perfil (base64) ---
+      const profilePicture = document.getElementById('profile-picture');
+      const profileImg = document.getElementById('profile-img');
+      const addPhotoText = document.getElementById('add-photo-text');
+      const fotoInput = document.getElementById('foto-input');
+
+      let imagenBase64 = null;
+
+      function openFilePicker() {
+        fotoInput.click();
+      }
+
+      profilePicture.addEventListener('click', openFilePicker);
+      profilePicture.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openFilePicker();
+        }
+      });
+
+      addPhotoText.addEventListener('click', openFilePicker);
+
+      fotoInput.addEventListener('change', (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          imagenBase64 = e.target.result; // Data URL: data:image/png;base64,...
+          profileImg.src = imagenBase64;
+          profilePicture.classList.add('has-image');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // --- Validaciones del formulario ---
+      const form = document.getElementById('register-form');
+      const statusMessage = document.getElementById('status-message');
+
+      const fields = [
+        { id: 'username', errorId: 'username-error', validate: validateUsername },
+        { id: 'password', errorId: 'password-error', validate: validatePassword },
+        {
+          id: 'confirm-password',
+          errorId: 'confirm-password-error',
+          validate: (value) =>
+            validateConfirmPassword(value, document.getElementById('password').value),
+        },
+        { id: 'email', errorId: 'email-error', validate: validateEmail },
+        { id: 'phone', errorId: 'phone-error', validate: validatePhone },
+      ];
+
+      function showError(field) {
+        const errorEl = document.getElementById(field.errorId);
+        const inputEl = document.getElementById(field.id);
+        const error = field.validate(inputEl.value);
+        if (error) {
+          errorEl.textContent = error;
+          errorEl.classList.add('visible');
+          inputEl.classList.add('error');
+          return true;
+        } else {
+          errorEl.classList.remove('visible');
+          inputEl.classList.remove('error');
+          return false;
+        }
+      }
+
+      function clearStatus() {
+        statusMessage.classList.remove('visible', 'success', 'error');
+        statusMessage.textContent = '';
+      }
+
+      function setStatus(message, type) {
+        statusMessage.textContent = message;
+        statusMessage.classList.add('visible', type);
+      }
+
+      // Validar en tiempo real al perder el foco
+      fields.forEach((field) => {
+        const input = document.getElementById(field.id);
+
+        input.addEventListener('blur', () => {
+          showError(field);
+        });
+
+        input.addEventListener('input', () => {
+          if (input.classList.contains('error')) {
+            const error = field.validate(input.value);
+            if (!error) {
+              const errorEl = document.getElementById(field.errorId);
+              errorEl.classList.remove('visible');
+              input.classList.remove('error');
+            }
+          }
+        });
+      });
+
+      // Validar confirmación cuando cambie la contraseña principal
+      document.getElementById('password').addEventListener('input', () => {
+        const confirmInput = document.getElementById('confirm-password');
+        if (confirmInput.value && confirmInput.classList.contains('error')) {
+          const error = validateConfirmPassword(
+            confirmInput.value,
+            document.getElementById('password').value
+          );
+          if (!error) {
+            const errorEl = document.getElementById('confirm-password-error');
+            errorEl.classList.remove('visible');
+            confirmInput.classList.remove('error');
+          }
+        }
+      });
+
+      // --- Envío al servidor ---
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        clearStatus();
+
+        let hasError = false;
+        fields.forEach((field) => {
+          if (showError(field)) {
+            hasError = true;
+          }
+        });
+
+        if (hasError) {
+          return;
+        }
+
+        const button = form.querySelector('.confirm-button');
+        button.disabled = true;
+        button.textContent = 'Enviando...';
+
+        try {
+          // Encriptar la contraseña en el CLIENTE antes de enviar (nunca viaja en texto plano)
+          const passwordTextoPlano = document.getElementById('password').value;
+          const contraseñaEncriptada = await bcrypt.hash(passwordTextoPlano, 10);
+
+          const payload = {
+            username: document.getElementById('username').value,
+            correo: document.getElementById('email').value,
+            contraseña: contraseñaEncriptada,
+            telefono: document.getElementById('phone').value || undefined,
+            imagen: imagenBase64 || undefined,
+          };
+
+          const response = await fetch('http://localhost:3000/api/auth/register', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            setStatus('Registro exitoso. Usuario creado correctamente.', 'success');
+            form.reset();
+            imagenBase64 = null;
+            profilePicture.classList.remove('has-image');
+            profileImg.src = '';
+          } else {
+            setStatus(data.error || 'Error al registrar el usuario.', 'error');
+          }
+        } catch (error) {
+          setStatus('No se pudo conectar con el servidor. Inténtalo de nuevo.', 'error');
+          console.error(error);
+        } finally {
+          button.disabled = false;
+          button.textContent = 'Confirmar';
+        }
+      });
+    </script>
+  </body>
+</html>

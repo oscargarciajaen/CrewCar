@@ -1,9 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('bcrypt', () => ({
-  default: { hash: vi.fn().mockResolvedValue('hashed-password') },
-}));
-
+// Mock del modelo User con BD simulada expuesta para limpieza e inspección
 vi.mock('../../models/user.js', () => {
   const users = [];
   return {
@@ -26,19 +23,23 @@ vi.mock('../../models/user.js', () => {
         users.push(user);
         return user;
       }),
+      __clearDb: () => {
+        users.length = 0;
+      },
     },
   };
 });
 
 import request from 'supertest';
-import bcrypt from 'bcrypt';
 import User from '../../models/user.js';
 import app from '../../app.js';
 
+const HASH_CLIENTE = '$2a$10$hashgeneradoporelcliente';
+
 beforeEach(() => {
-  bcrypt.hash.mockClear();
   User.findOne.mockClear();
   User.create.mockClear();
+  User.__clearDb();
 });
 
 describe('POST /api/auth/register', () => {
@@ -46,7 +47,7 @@ describe('POST /api/auth/register', () => {
     const payload = {
       username: 'juan',
       correo: 'juan@example.com',
-      contraseña: '$2b$10$clientehash...',
+      contraseña: HASH_CLIENTE,
       telefono: '600000000',
       imagen: 'data:image/png;base64,iVBORw0KGgo=',
     };
@@ -59,9 +60,9 @@ describe('POST /api/auth/register', () => {
       imagen: 'data:image/png;base64,iVBORw0KGgo=',
     });
     expect(res.body.user).not.toHaveProperty('contraseña');
-    expect(bcrypt.hash).toHaveBeenCalledWith(payload.contraseña, 10);
+    // El servidor guarda exactamente lo que llega (hash ya encriptado del cliente)
     expect(User.create).toHaveBeenCalledWith(
-      expect.objectContaining({ contraseña: 'hashed-password' })
+      expect.objectContaining({ contraseña: HASH_CLIENTE })
     );
   });
 
@@ -69,7 +70,7 @@ describe('POST /api/auth/register', () => {
     const res = await request(app).post('/api/auth/register').send({
       username: 'ana',
       correo: 'ana@example.com',
-      contraseña: '$2b$10$clientehash...',
+      contraseña: HASH_CLIENTE,
     });
     expect(res.status).toBe(201);
     expect(res.body.user.username).toBe('ana');
@@ -86,7 +87,7 @@ describe('POST /api/auth/register', () => {
     const res = await request(app).post('/api/auth/register').send({
       username: 'juan',
       correo: 'juan@example.com',
-      contraseña: '$2b$10$clientehash...',
+      contraseña: HASH_CLIENTE,
     });
     expect(res.status).toBe(409);
     expect(res.body.error).toContain('ya están registrados');
@@ -98,7 +99,7 @@ describe('POST /api/auth/register', () => {
     const res = await request(app).post('/api/auth/register').send({
       username: 'usuario-500',
       correo: 'usuario500@example.com',
-      contraseña: '$2b$10$clientehash...',
+      contraseña: HASH_CLIENTE,
     });
     expect(res.status).toBe(500);
     expect(res.body.error).toBe('Error interno del servidor');

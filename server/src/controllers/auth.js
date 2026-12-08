@@ -1,4 +1,3 @@
-import bcrypt from 'bcrypt';
 import User from '../models/user.js';
 
 export async function register(req, res) {
@@ -14,12 +13,11 @@ export async function register(req, res) {
       return res.status(409).json({ error: 'El username o el correo ya están registrados' });
     }
 
-    const hash = await bcrypt.hash(contraseña, 10);
-
+    // La contraseña ya llega encriptada desde el cliente (bcrypt), se guarda tal cual
     const user = await User.create({
       username,
       correo,
-      contraseña: hash,
+      contraseña,
       telefono: telefono || undefined,
       imagen: imagen || undefined,
     });
