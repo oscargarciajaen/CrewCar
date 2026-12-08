@@ -28,7 +28,7 @@
 
 | Trabajo previsto (issue/enlace) | Estado real | Qué se ha realizado | Evidencia comprobable (enlace) | Criterio o resultado verificado |
 | --- | --- | --- | --- | --- |
-|Realizar sprint 1 de full stack|Realizado|El sprint 1 de full stack|[tag1](https://github.com/oscargarciajaen/CrewCar/releases/tag/Sprint1)|No hay un criterio concreto|
+|Realizar sprint 2 de full stack|Realizado|El sprint 2 de full stack|[tag2](https://github.com/oscargarciajaen/CrewCar/releases/tag/Sprint2)|No hay un criterio concreto|
 - **Resultado demostrable del ciclo:** El resultado debe ser la realizacion de todas las actividades
 - **Trabajo que no se terminó y motivo:** 
 - **¿Qué aprendimos o qué cambió nuestra comprensión?:** El uso de opencode y la implementacion de codigo
@@ -49,7 +49,7 @@ Si no hay incidencias o cambios, escribid **«No se han identificado»**; no dej
 
 ## 6. Plan del siguiente sprint o ciclo
 
-- **Fechas previstas:** desde 02/11/2026 hasta 08/12/2026
+- **Fechas previstas:** desde 09/11/2026 hasta 15/12/2026
 - **Objetivo del sprint (un resultado útil y verificable):**  Me registro, inicio sesión y veo el listado en la URL desplegada
 - **Qué queda fuera de este sprint:** en principio, no quedaría nada fuera del sprint
 
@@ -61,9 +61,9 @@ Si no hay incidencias o cambios, escribid **«No se han identificado»**; no dej
 | 4 | #129 | contribuye con el poder  Ver el listado de recambios de las piezas | mongodb | gonzalo | 1 hora | se habra realizado un pull request a la rama develop |
 | 5 | #133 | contribuye con el Despliegue inicial de la aplicacion | Vercel, Render y atlas| ismael iñiguez | 2 hora | se habra realizado un pull request a la rama develop |
 
-- **¿El trabajo seleccionado es abordable con el tiempo y recursos disponibles?:** sí, el sprint 1 se a realizado en el plazo pedido con sus funcionalidades necesarias
+- **¿El trabajo seleccionado es abordable con el tiempo y recursos disponibles?:** sí, el sprint 2 se a realizado en el plazo pedido con sus funcionalidades necesarias
 - **¿Qué debemos aclarar o dividir antes de empezar?:** Que lo hemos realizado 3 personas
-- **Próxima revisión:** 07/12/2026,se podrá comprobar que los issues se realizaron correctamente
+- **Próxima revisión:** 015/12/2026,se podrá comprobar que los issues se realizaron correctamente
 
 ## 7. Acuerdos y actualización del tablero
 
@@ -83,7 +83,7 @@ Cada integrante completa su fila. La asignación de un issue no sustituye a expl
 
 | Estudiante | Aportación propia concreta | Evidencia / enlace | Decisión o problema que puede explicar | Siguiente paso |
 | --- | --- | --- | --- | --- |
-|Gonzalo Pérez González |Realizo parte de la tarea 1, tarea 3 y4 completa|[issue](https://github.com/oscargarciajaen/CrewCar/issues/113)|realizo la conexión de express y mongo db junto al arranque de react con la api | realizar los issues del sprint 2|
-|Óscar García Jaén |realizo parte de la tarea 1,tarea 2 y parte de la 6|[issue](https://github.com/oscargarciajaen/CrewCar/issues/109)|realizo la configuracion de el AGENTS.md y las plantillas de skills para el correcto funcionamiento de la ia|realizar los issues del sprint 2|
-| Ismael Iñiguez Toledo| Realizo parte de la tarea 1, tarea 5 y parte de la 6 | [issue](https://github.com/oscargarciajaen/CrewCar/issues/115) | Realizo los test de los issues anteriores para el correcto funcionamiento del programa | realizar los issues del sprint 2 |
+| Gonzalo Pérez González |Realizo parte de la tarea 1, tarea 3 y4 completa|[issue](https://github.com/oscargarciajaen/CrewCar/issues/113)|realizo la conexión de express y mongo db junto al arranque de react con la api | realizar los issues del sprint 2|
+| Óscar García Jaén |realizo parte de la tarea 1,tarea 2 y parte de la 6|[issue](https://github.com/oscargarciajaen/CrewCar/issues/109)|realizo la configuracion de el AGENTS.md y las plantillas de skills para el correcto funcionamiento de la ia|realizar los issues del sprint 2|
+| Ismael Iñiguez Toledo| Realizo la integración continua en actions con los test| [issue](https://github.com/oscargarciajaen/CrewCar/issues/120) | Se realizo la integracion con los test que se vayan implementando | realizar los issues del sprint 2 |
 La plantilla registra el proceso y ayuda a organizar el proyecto. No se obtiene una nota por rellenarla, contar issues o registrar horas; el profesorado revisará evidencias y aportaciones según los criterios publicados.
