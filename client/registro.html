@@ -463,7 +463,15 @@
           const data = await response.json();
 
           if (response.ok) {
-            setStatus('Registro exitoso. Usuario creado correctamente.', 'success');
+            // Guardar token de sesion en localStorage para que la sesion se mantenga activa
+            const token = data.token;
+            const usuario = data.user;
+            if (token && usuario) {
+              localStorage.setItem('crewcar_token', token);
+              localStorage.setItem('crewcar_usuario', JSON.stringify(usuario));
+            }
+
+            setStatus('Registro exitoso. Sesion iniciada automáticamente.', 'success');
             form.reset();
             imagenBase64 = null;
             profilePicture.classList.remove('has-image');
