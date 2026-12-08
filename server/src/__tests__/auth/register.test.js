@@ -36,6 +36,8 @@ import app from '../../app.js';
 
 const HASH_CLIENTE = '$2a$10$hashgeneradoporelcliente';
 
+process.env.JWT_SECRET = 'test-secret-register';
+
 beforeEach(() => {
   User.findOne.mockClear();
   User.create.mockClear();

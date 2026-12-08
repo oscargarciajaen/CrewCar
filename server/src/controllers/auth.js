@@ -1,4 +1,13 @@
 import User from '../models/user.js';
+import jwt from 'jsonwebtoken';
+
+function tokenParaUsuario(user) {
+  return jwt.sign(
+    { id: user._id.toString(), username: user.username, correo: user.correo },
+    process.env.JWT_SECRET,
+    { expiresIn: '7d' }
+  );
+}
 
 export async function register(req, res) {
   try {
@@ -13,7 +22,6 @@ export async function register(req, res) {
       return res.status(409).json({ error: 'El username o el correo ya están registrados' });
     }
 
-    // La contraseña ya llega encriptada desde el cliente (bcrypt), se guarda tal cual
     const user = await User.create({
       username,
       correo,
@@ -22,15 +30,35 @@ export async function register(req, res) {
       imagen: imagen || undefined,
     });
 
+    const token = tokenParaUsuario(user);
+
     const userObj = user.toObject ? user.toObject() : user;
     const userSinPassword = { ...userObj };
     delete userSinPassword.contraseña;
 
-    return res.status(201).json({ user: userSinPassword });
+    return res.status(201).json({ user: userSinPassword, token });
   } catch (error) {
     if (error.code === 11000) {
       return res.status(409).json({ error: 'El username o el correo ya están registrados' });
     }
+    return res.status(500).json({ error: 'Error interno del servidor' });
+  }
+}
+
+export async function logout(req, res) {
+  return res.json({ message: 'Sesion cerrada correctamente' });
+}
+
+export async function me(req, res) {
+  try {
+    const user = await User.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ error: 'Usuario no encontrado' });
+    }
+    const userObj = user.toObject ? user.toObject() : user;
+    delete userObj.contraseña;
+    return res.json({ user: userObj });
+  } catch {
     return res.status(500).json({ error: 'Error interno del servidor' });
   }
 }

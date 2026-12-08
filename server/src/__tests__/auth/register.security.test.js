@@ -40,6 +40,8 @@ const HASH_CLIENTE = '$2a$10$hashgeneradoporelclienteenelnavegador';
 const TEXTO_PLANO_CLIENTE = 'MiPass2026!';
 const TEST_IMAGE_BASE64 = 'data:image/png;base64,iVBORw0KGgo=';
 
+process.env.JWT_SECRET = 'test-secret-security';
+
 beforeEach(() => {
   User.findOne.mockClear();
   User.create.mockClear();
