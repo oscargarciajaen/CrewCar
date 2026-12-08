@@ -1,0 +1,238 @@
+/* Estilos compartidos para las pantallas de CrewCar (registro e inicio de sesión) */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  background-color: #E8F0FF;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #1B1B1E;
+}
+
+/* Logo circular */
+.logo-circle {
+  width: 100px;
+  height: 100px;
+  background-color: #1B1B1E;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(27, 27, 30, 0.15);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.logo-circle span.placeholder {
+  display: block;
+}
+
+.logo-circle.has-image span.placeholder {
+  display: none;
+}
+
+.logo-circle.has-image img {
+  display: block;
+}
+
+/* Texto "Añadir Foto" */
+.add-photo-text {
+  font-size: 14px;
+  color: #1B1B1E;
+  margin-bottom: 24px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Bienvenida */
+.welcome-text {
+  font-size: 16px;
+  color: #1B1B1E;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.welcome-brand {
+  color: #0B57D0;
+  font-weight: 700;
+}
+
+/* Tarjeta de formulario */
+.card {
+  background-color: #C7CCDB;
+  border-radius: 12px;
+  padding: 32px 24px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(27, 27, 30, 0.08);
+}
+
+/* Título con líneas laterales */
+.title-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.title-line {
+  flex: 1;
+  height: 1px;
+  background-color: #C7CCDB;
+}
+
+.title-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1B1B1E;
+  white-space: nowrap;
+}
+
+/* Campos de formulario */
+.form-group {
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.field-label {
+  display: block;
+  font-size: 14px;
+  color: #1B1B1E;
+  margin-bottom: 6px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 1px solid #1B1B1E;
+  border-radius: 8px;
+  background-color: #E8F0FF;
+  color: #1B1B1E;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #0B57D0;
+  background-color: #fff;
+}
+
+.form-input.error {
+  border-color: #dc2626;
+}
+
+/* Mensajes de error */
+.error-message {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+  display: none;
+}
+
+.error-message.visible {
+  display: block;
+}
+
+/* Enlaces */
+.links {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.links a {
+  color: #0B57D0;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+/* Botón principal */
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background-color: #0B57D0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #0a4db8;
+}
+
+.btn-primary:active {
+  background-color: #0943a1;
+}
+
+.btn-primary:disabled {
+  background-color: #93c5fd;
+  cursor: not-allowed;
+}
+
+/* Estado de carga / respuesta del servidor */
+.status-message {
+  font-size: 14px;
+  margin-top: 16px;
+  text-align: center;
+  display: none;
+}
+
+.status-message.visible {
+  display: block;
+}
+
+.status-message.success {
+  color: #15803d;
+}
+
+.status-message.error {
+  color: #dc2626;
+}
+
+/* Pie de página */
+.footer {
+  margin-top: 24px;
+  font-size: 14px;
+  color: #1B1B1E;
+  text-align: center;
+}
+
+.footer a {
+  color: #0B57D0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}

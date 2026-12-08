@@ -4,209 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registrarse - CrewCar</title>
-    <style>
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          Helvetica, Arial, sans-serif;
-        background-color: #E8F0FF;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        color: #1B1B1E;
-      }
-
-      /* Foto de perfil */
-      .profile-picture {
-        width: 100px;
-        height: 100px;
-        background-color: #1B1B1E;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-        font-size: 14px;
-        text-align: center;
-        margin-bottom: 8px;
-        box-shadow: 0 2px 4px rgba(27, 27, 30, 0.15);
-        cursor: pointer;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .profile-picture img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: none;
-      }
-
-      .profile-picture span.placeholder {
-        display: block;
-      }
-
-      .profile-picture.has-image span.placeholder {
-        display: none;
-      }
-
-      .profile-picture.has-image img {
-        display: block;
-      }
-
-      .add-photo-text {
-        font-size: 14px;
-        color: #1B1B1E;
-        margin-bottom: 24px;
-        cursor: pointer;
-        text-decoration: underline;
-      }
-
-      /* Input de archivo oculto */
-      #foto-input {
-        display: none;
-      }
-
-      /* Tarjeta de registro */
-      .card {
-        background-color: #C7CCDB;
-        border-radius: 12px;
-        padding: 32px 24px;
-        width: 100%;
-        max-width: 400px;
-        box-shadow: 0 4px 12px rgba(27, 27, 30, 0.08);
-      }
-
-      /* Título con líneas laterales */
-      .title-wrapper {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        margin-bottom: 24px;
-        width: 100%;
-      }
-
-      .title-line {
-        flex: 1;
-        height: 1px;
-        background-color: #C7CCDB;
-      }
-
-      .title-text {
-        font-size: 20px;
-        font-weight: 700;
-        color: #1B1B1E;
-        white-space: nowrap;
-      }
-
-      /* Campos de formulario */
-      .form-group {
-        margin-bottom: 16px;
-        position: relative;
-      }
-
-      .field-label {
-        display: block;
-        font-size: 14px;
-        color: #1B1B1E;
-        margin-bottom: 6px;
-      }
-
-      .form-input {
-        width: 100%;
-        padding: 10px 14px;
-        font-size: 14px;
-        border: 1px solid #1B1B1E;
-        border-radius: 8px;
-        background-color: #E8F0FF;
-        color: #1B1B1E;
-      }
-
-      .form-input:focus {
-        outline: none;
-        border-color: #0B57D0;
-        background-color: #fff;
-      }
-
-      .form-input.error {
-        border-color: #dc2626;
-      }
-
-      /* Mensajes de error */
-      .error-message {
-        color: #dc2626;
-        font-size: 12px;
-        margin-top: 4px;
-        display: none;
-      }
-
-      .error-message.visible {
-        display: block;
-      }
-
-      /* Estado de carga / respuesta del servidor */
-      .status-message {
-        font-size: 14px;
-        margin-top: 16px;
-        text-align: center;
-        display: none;
-      }
-
-      .status-message.visible {
-        display: block;
-      }
-
-      .status-message.success {
-        color: #15803d;
-      }
-
-      .status-message.error {
-        color: #dc2626;
-      }
-
-      /* Botón */
-      .confirm-button {
-        width: 100%;
-        padding: 12px;
-        font-size: 16px;
-        font-weight: 600;
-        color: #fff;
-        background-color: #0B57D0;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        margin-top: 8px;
-      }
-
-      .confirm-button:hover {
-        background-color: #0a4db8;
-      }
-
-      .confirm-button:active {
-        background-color: #0943a1;
-      }
-
-      .confirm-button:disabled {
-        background-color: #93c5fd;
-        cursor: not-allowed;
-      }
-    </style>
+    <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <div class="profile-picture" id="profile-picture" role="button" tabindex="0" aria-label="Seleccionar foto de perfil">
+    <div class="logo-circle" id="profile-picture" role="button" tabindex="0" aria-label="Seleccionar foto de perfil">
       <img id="profile-img" alt="Foto de perfil" />
       <span class="placeholder">Img de perfil</span>
     </div>
     <div class="add-photo-text" id="add-photo-text">Añadir Foto</div>
-    <input type="file" id="foto-input" accept="image/*" />
 
     <div class="card">
       <div class="title-wrapper">
@@ -289,11 +94,13 @@
           </span>
         </div>
 
-        <button type="submit" class="confirm-button">Confirmar</button>
+        <button type="submit" class="btn-primary">Confirmar</button>
       </form>
 
       <div class="status-message" id="status-message"></div>
     </div>
+
+    <input type="file" id="foto-input" accept="image/*" />
 
     <script type="module">
       import bcrypt from 'bcryptjs';
@@ -303,7 +110,7 @@
         validateConfirmPassword,
         validateEmail,
         validatePhone,
-      } from './src/validation.js';
+      } from './validation.js';
 
       // --- Gestión de foto de perfil (base64) ---
       const profilePicture = document.getElementById('profile-picture');
@@ -435,7 +242,7 @@
           return;
         }
 
-        const button = form.querySelector('.confirm-button');
+        const button = form.querySelector('.btn-primary');
         button.disabled = true;
         button.textContent = 'Enviando...';
 
