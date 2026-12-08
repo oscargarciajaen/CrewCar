@@ -1,0 +1,86 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import jwt from 'jsonwebtoken';
+
+vi.mock('../../models/user.js', () => {
+  const users = [];
+  return {
+    default: {
+      findOne: vi.fn(async (filtro) => {
+        return (
+          users.find((u) => u.correo === filtro.correo) || null
+        );
+      }),
+      findById: vi.fn(async (id) => {
+        return users.find((u) => u._id === id) || null;
+      }),
+      create: vi.fn(async (data) => {
+        const user = {
+          ...data,
+          _id: 'mock-id-logout',
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          toObject: () => ({ ...data, _id: 'mock-id-logout' }),
+        };
+        users.push(user);
+        return user;
+      }),
+      __clearDb: () => {
+        users.length = 0;
+      },
+    },
+  };
+});
+
+import request from 'supertest';
+import User from '../../models/user.js';
+import app from '../../app.js';
+
+const HASH_CLIENTE = '$2a$10$hashgeneradoporelcliente';
+
+process.env.JWT_SECRET = 'test-secret-logout';
+
+const tokenValido = jwt.sign(
+  { id: 'mock-id-logout', username: 'juan', correo: 'juan@example.com' },
+  process.env.JWT_SECRET
+);
+
+beforeEach(() => {
+  User.findOne.mockClear();
+  User.findById.mockClear();
+  User.create.mockClear();
+  User.__clearDb();
+  vi.clearAllMocks();
+});
+
+describe('POST /api/auth/logout', () => {
+  it('cierra sesion con token valido y responde 200', async () => {
+    await User.create({
+      username: 'juan',
+      correo: 'juan@example.com',
+      contraseña: HASH_CLIENTE,
+    });
+
+    const res = await request(app)
+      .post('/api/auth/logout')
+      .set('Authorization', `Bearer ${tokenValido}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.message).toContain('Sesion cerrada');
+  });
+
+  it('responde 401 cuando no envia token de sesion', async () => {
+    const res = await request(app).post('/api/auth/logout');
+
+    expect(res.status).toBe(401);
+    expect(res.body.error).toContain('falta el token de sesion');
+  });
+
+  it('responde 401 cuando el token es invalido', async () => {
+    const res = await request(app)
+      .post('/api/auth/logout')
+      .set('Authorization', 'Bearer token-invalido');
+
+    expect(res.status).toBe(401);
+    expect(res.body.error).toContain('invalido');
+  });
+});
