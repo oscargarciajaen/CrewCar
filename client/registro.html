@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registrarse - CrewCar</title>
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="public/styles.css" />
   </head>
   <body>
     <div class="logo-circle" id="profile-picture" role="button" tabindex="0" aria-label="Seleccionar foto de perfil">
       <img id="profile-img" alt="Foto de perfil" />
       <span class="placeholder">Img de perfil</span>
     </div>
-    <div class="add-photo-text" id="add-photo-text">Añadir Foto</div>
+    <label for="foto-input" class="add-photo-text" id="add-photo-text">Añadir Foto</label>
 
     <div class="card">
       <div class="title-wrapper">
@@ -97,10 +97,15 @@
         <button type="submit" class="btn-primary">Confirmar</button>
       </form>
 
+      <div class="links">
+        <span>¿Tienes cuenta?</span>
+        <a href="login.html">Inicia sesión</a>
+      </div>
+
       <div class="status-message" id="status-message"></div>
     </div>
 
-    <input type="file" id="foto-input" accept="image/*" />
+    <input type="file" id="foto-input" accept="image/*" class="visually-hidden" />
 
     <script type="module">
       import bcrypt from 'bcryptjs';
