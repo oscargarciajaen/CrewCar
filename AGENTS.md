@@ -169,3 +169,5 @@ Nunca:
 - Usar datos personales reales en demos.
 - Automatizar sanciones definitivas basándose solo en la clasificación de IA.
 - Hacer commit/push/merge sin autorización explícita.
+- No consultes sitios externos ni hagas peticiones a dominios que no sean localhost.
+- Para probar el login usa solo http://localhost:PUERTO.
