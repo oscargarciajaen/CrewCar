@@ -6,7 +6,7 @@
 
 - **Equipo:** 3º CrewCar
 - **Fecha de reunión:** 11-12-26
-- **Sprint / ciclo:** 3
+- **Sprint / ciclo:** 5
 - **Integrantes presentes:** 3
 - **Integrantes ausentes y cómo se compartirán los acuerdos:** 
 - **Repositorio:** https://github.com/oscargarciajaen/CrewCar
