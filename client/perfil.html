@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfil - CrewCar</title>
+    <link rel="stylesheet" href="public/perfil.css" />
+  </head>
+  <body>
+    <div class="app">
+      <section class="profile-header" aria-label="Cabecera del perfil">
+        <div class="logo-circle" aria-label="Logo">Logo</div>
+        <div class="header-right">
+          <div class="header-right-top">
+            <span class="header-name">Nombre</span>
+            <svg
+              class="car-icon"
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2.5 15V13.2c0-.4.3-.8.7-.9l3-.8 2.4-2.6c.4-.4.9-.6 1.4-.6h4.6c.6 0 1.1.2 1.5.6l2.3 2.3 2.6.7c.4.1.7.5.7.9V15" />
+              <path d="M2.5 15h19.5" />
+              <circle cx="6.8" cy="16.6" r="1.6" />
+              <circle cx="17.2" cy="16.6" r="1.6" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <main class="content">
+        <section class="identity" aria-label="Identidad del usuario">
+          <div class="avatar" aria-hidden="true">Foto</div>
+          <span class="username">Nombre de Usuario</span>
+          <div class="identity-actions">
+            <button type="button" class="icon-btn" aria-label="Amigos">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="9" cy="8" r="3.2" />
+                <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0" />
+                <circle cx="17.5" cy="9" r="2.4" />
+                <path d="M15.5 19.5a4.8 4.8 0 0 1 5.5-4.6" />
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" aria-label="Ajustes">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+                />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <p class="description">Descripción</p>
+
+        <hr class="divider" />
+
+        <p class="car-label">Coche del Usuario</p>
+
+        <div class="car-card">
+          <div class="avatar avatar-sm" aria-hidden="true">Foto</div>
+          <span class="car-model">Modelo del Coche</span>
+          <button type="button" class="icon-btn car-edit-btn" aria-label="Modificar coche">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="section-title">
+          <span class="line" aria-hidden="true"></span>
+          <span class="section-title-text">Publicaciones</span>
+          <span class="line" aria-hidden="true"></span>
+        </div>
+
+        <div class="publications-placeholder" role="img" aria-label="Publicaciones del usuario"></div>
+
+        <div class="new-post-row">
+          <button type="button" class="btn-new-post">Nueva Publicación</button>
+        </div>
+      </main>
+
+      <nav class="bottom-bar" aria-label="Navegación principal">
+        <div class="nav-pill">
+          <button type="button" class="icon-btn" aria-label="Mapa">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5 9 4.5z" />
+              <path d="M9 4.5v13M15 6.5v13" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Inicio">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 10.5 12 4l8 6.5" />
+              <path d="M6 9.5V20h12V9.5" />
+              <path d="M10 20v-5h4v5" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Mensajes">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 4.5H4A1.5 1.5 0 0 0 2.5 6v9A1.5 1.5 0 0 0 4 16.5h3V20l4.5-3.5H20a1.5 1.5 0 0 0 1.5-1.5V6A1.5 1.5 0 0 0 20 4.5z"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </body>
+</html>
