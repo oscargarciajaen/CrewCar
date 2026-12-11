@@ -59,15 +59,14 @@ Si no hay incidencias o cambios, escribid **«No se han identificado»**; no dej
 
 | Orden | Issue / resultado | Por qué contribuye al objetivo | Dependencias | Responsable(s) inicial(es) | Estimación / tamaño | Cómo se comprobará |
 | ---: | --- | --- | --- | --- | --- | --- |
-| 1 | #120 | Contribuye en la realización del CI | uso de yaml en el github | ismael iñiguez | 2 horas | se habra realizado un pull request a la rama develop |
-| 2 | #121 | contribuye con la creación de los registrarme con email y contraseña | bcrypt | oscar garcia | 2 horas | se habra realizado un pull request a la rama develop|
-| 3 | #125 | contribuye con el poder iniciar y cerrar sesion| JWT | oscar garcia | 1 hora | se habra realizado un pull request a la rama develop |
-| 4 | #129 | contribuye con el poder  Ver el listado de recambios de las piezas | mongodb | gonzalo | 1 hora | se habra realizado un pull request a la rama develop |
+| 1 | #153 | 23 Enviar aceptar y rechazar solicitudes de amistad | creación de una nueva funcion para poder agregar amigos | oscar garcia | 1 horas | se habra realizado un pull request a la rama develop |
+| 2 | #148 | 10 Ver y editar mi perfil | nueva funcion para poder cambiar el perfil | oscar garcia | 2 horas | se habra realizado un pull request a la rama develop|
+| 4 | #127 | 14 Cambiar mi contraseña | nueva funcionalidad para que el usuario pueda cambiar su contraseña | gonzalo | 1 hora | se habra realizado un pull request a la rama develop |
 | 5 | #133 | contribuye con el Despliegue inicial de la aplicacion | Vercel, Render y atlas| ismael iñiguez | 2 hora | se habra realizado un pull request a la rama develop |
 
-- **¿El trabajo seleccionado es abordable con el tiempo y recursos disponibles?:** sí, el sprint 1 se a realizado en el plazo pedido con sus funcionalidades necesarias
+- **¿El trabajo seleccionado es abordable con el tiempo y recursos disponibles?:** sí, el sprint 2 se a realizado en el plazo pedido con sus funcionalidades necesarias
 - **¿Qué debemos aclarar o dividir antes de empezar?:** Que lo hemos realizado 3 personas
-- **Próxima revisión:** 07/12/2026,se podrá comprobar que los issues se realizaron correctamente
+- **Próxima revisión:** 15/12/2026,se podrá comprobar que los issues se realizaron correctamente
 
 ## 7. Acuerdos y actualización del tablero
 
@@ -87,7 +86,7 @@ Cada integrante completa su fila. La asignación de un issue no sustituye a expl
 
 | Estudiante | Aportación propia concreta | Evidencia / enlace | Decisión o problema que puede explicar | Siguiente paso |
 | --- | --- | --- | --- | --- |
-|Gonzalo Pérez González |Realizo parte de la tarea 1, tarea 3 y4 completa|[issue](https://github.com/oscargarciajaen/CrewCar/issues/113)|realizo la conexión de express y mongo db junto al arranque de react con la api | realizar los issues del sprint 2|
-|Óscar García Jaén |realizo parte de la tarea 1,tarea 2 y parte de la 6|[issue](https://github.com/oscargarciajaen/CrewCar/issues/109)|realizo la configuracion de el AGENTS.md y las plantillas de skills para el correcto funcionamiento de la ia|realizar los issues del sprint 2|
-| Ismael Iñiguez Toledo| Realizo parte de la tarea 1, tarea 5 y parte de la 6 | [issue](https://github.com/oscargarciajaen/CrewCar/issues/115) | Realizo los test de los issues anteriores para el correcto funcionamiento del programa | realizar los issues del sprint 2 |
+|Gonzalo Pérez González |03 Iniciar y cerrar sesión|[issue](https://github.com/oscargarciajaen/CrewCar/issues/121)|Se realizaron las funciones para poder iniciar sesion y cerrarla| realizar los issues del sprint 3|
+|Óscar García Jaén |02 Registrarme con email y contraseña|[issue](https://github.com/oscargarciajaen/CrewCar/issues/121)|Se realizo los sistemas necesarios para poder registrarse con email y contraseña |realizar los issues del sprint 3|
+| Ismael Iñiguez Toledo| Realizo la integración continua en actions con los test| [issue](https://github.com/oscargarciajaen/CrewCar/issues/120) | Se realizo la integracion con los test que se vayan implementando | realizar los issues del sprint 3 |
 La plantilla registra el proceso y ayuda a organizar el proyecto. No se obtiene una nota por rellenarla, contar issues o registrar horas; el profesorado revisará evidencias y aportaciones según los criterios publicados.
