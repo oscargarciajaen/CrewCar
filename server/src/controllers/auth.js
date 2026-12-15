@@ -3,7 +3,8 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 
 const REGEX_USERNAME = /^[a-zA-Z0-9_.]{1,20}$/;
-const REGEX_PASSWORD = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).{8,}$/;
+const REGEX_PASSWORD = /^(?=.*[A-Z])(?=.*(?:\d|[^a-zA-Z\d])).{8,}$/;
+const REGEX_PHONE = /^\+?[\d\s\-()]{7,20}$/;
 
 function tokenParaUsuario(user) {
   return jwt.sign(
@@ -21,15 +22,23 @@ export async function register(req, res) {
       return res.status(400).json({ error: 'Faltan campos obligatorios: username, correo y contraseña' });
     }
 
+    if (!REGEX_PASSWORD.test(String(contraseña))) {
+      return res.status(400).json({
+        error: 'La contraseña no cumple los requisitos de seguridad',
+      });
+    }
+
     const existing = await User.findOne({ $or: [{ username }, { correo }] });
     if (existing) {
       return res.status(409).json({ error: 'El username o el correo ya están registrados' });
     }
 
+    const contraseñaHash = await bcrypt.hash(String(contraseña), 10);
+
     const user = await User.create({
       username,
       correo,
-      contraseña,
+      contraseña: contraseñaHash,
       telefono: telefono || undefined,
       imagen: imagen || undefined,
     });
@@ -99,11 +108,12 @@ export async function me(req, res) {
 
 export async function updateProfile(req, res) {
   try {
-    const { username, imagen } = req.body || {};
+    const { username, imagen, telefono } = req.body || {};
     const hasUsername = username !== undefined;
     const hasImagen = imagen !== undefined;
+    const hasTelefono = telefono !== undefined;
 
-    if (!hasUsername && !hasImagen) {
+    if (!hasUsername && !hasImagen && !hasTelefono) {
       return res.status(400).json({ error: 'No hay campos para actualizar' });
     }
 
@@ -132,6 +142,17 @@ export async function updateProfile(req, res) {
         return res.status(400).json({ error: 'La imagen no es valida' });
       }
       user.imagen = imagen;
+    }
+
+    if (hasTelefono) {
+      if (typeof telefono !== 'string') {
+        return res.status(400).json({ error: 'El telefono no es valido' });
+      }
+      const telefonoNormalizado = telefono.trim();
+      if (telefonoNormalizado !== '' && !REGEX_PHONE.test(telefonoNormalizado)) {
+        return res.status(400).json({ error: 'El telefono no es valido' });
+      }
+      user.telefono = telefonoNormalizado === '' ? undefined : telefonoNormalizado;
     }
 
     await user.save();

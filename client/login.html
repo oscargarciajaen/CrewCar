@@ -169,12 +169,9 @@
           const data = await response.json();
 
           if (response.ok) {
-            // Guardar token de sesion en localStorage
-            const token = data.token;
-            const usuario = data.user;
-            if (token && usuario) {
-              localStorage.setItem('crewcar_token', token);
-              localStorage.setItem('crewcar_usuario', JSON.stringify(usuario));
+            // Guardar solo el token de sesion; los datos del perfil se consultan a la API
+            if (data.token) {
+              localStorage.setItem('crewcar_token', data.token);
             }
 
             setStatus('Inicio de sesión exitoso.', 'success');

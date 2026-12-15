@@ -82,6 +82,51 @@ describe('PATCH /api/auth/me', () => {
     expect(res.body.user.imagen).toBe(imagen);
   });
 
+  it('actualiza el telefono valido y lo recorta', async () => {
+    const res = await request(app)
+      .patch('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenValido}`)
+      .send({ telefono: '  +34 612-345-678  ' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.user.telefono).toBe('+34 612-345-678');
+    expect(res.body.user.username).toBe('juan');
+    expect(res.body.user).not.toHaveProperty('contraseña');
+  });
+
+  it('permite vaciar el telefono', async () => {
+    const user = await User.findById('mock-id-profile');
+    user.telefono = '612345678';
+
+    const res = await request(app)
+      .patch('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenValido}`)
+      .send({ telefono: '   ' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.user.telefono).toBeUndefined();
+  });
+
+  it('responde 400 cuando el telefono no es valido', async () => {
+    const res = await request(app)
+      .patch('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenValido}`)
+      .send({ telefono: 'abc' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toContain('telefono');
+  });
+
+  it('responde 400 cuando el telefono no es una cadena', async () => {
+    const res = await request(app)
+      .patch('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenValido}`)
+      .send({ telefono: 612345678 });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toContain('telefono');
+  });
+
   it('responde 400 cuando no se envia ningun campo', async () => {
     const res = await request(app)
       .patch('/api/auth/me')

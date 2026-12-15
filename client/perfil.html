@@ -12,7 +12,7 @@
         <div class="logo-circle" aria-label="Logo">Logo</div>
         <div class="header-right">
           <div class="header-right-top">
-            <span class="header-name">Nombre</span>
+            <span class="header-name" id="header-name">Cargando...</span>
             <svg
               class="car-icon"
               width="26"
@@ -36,8 +36,17 @@
 
       <main class="content">
         <section class="identity" aria-label="Identidad del usuario">
-          <div class="avatar" aria-hidden="true">Foto</div>
-          <span class="username">Nombre de Usuario</span>
+          <div
+            class="avatar"
+            id="profile-avatar"
+            role="button"
+            tabindex="0"
+            aria-label="Editar foto de perfil"
+          >
+            <img id="profile-avatar-img" alt="" hidden />
+            <span id="profile-avatar-placeholder">Foto</span>
+          </div>
+          <span class="username" id="profile-username">Cargando...</span>
           <div class="identity-actions">
             <button type="button" class="icon-btn" aria-label="Amigos">
               <svg
@@ -57,7 +66,7 @@
                 <path d="M15.5 19.5a4.8 4.8 0 0 1 5.5-4.6" />
               </svg>
             </button>
-            <button type="button" class="icon-btn" aria-label="Ajustes">
+            <button type="button" class="icon-btn" id="open-profile-dialog" aria-label="Ajustes">
               <svg
                 width="22"
                 height="22"
@@ -78,7 +87,8 @@
           </div>
         </section>
 
-        <p class="description">Descripción</p>
+        <p class="description" id="profile-phone">Cargando perfil...</p>
+        <p class="status-message" id="profile-status" role="status" aria-live="polite"></p>
 
         <hr class="divider" />
 
@@ -173,5 +183,498 @@
         </div>
       </nav>
     </div>
+
+    <div class="modal-backdrop" id="edit-profile-dialog" hidden>
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="edit-profile-title"
+      >
+        <div class="modal-header">
+          <h2 id="edit-profile-title">Editar perfil</h2>
+          <button
+            type="button"
+            class="icon-btn modal-close"
+            data-close-dialog="edit-profile-dialog"
+            aria-label="Cerrar edición de perfil"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="edit-profile-form" novalidate>
+          <div class="photo-editor">
+            <div class="avatar avatar-lg" id="edit-avatar-preview" aria-hidden="true">
+              <img id="edit-avatar-img" alt="" hidden />
+              <span id="edit-avatar-placeholder">Foto</span>
+            </div>
+            <label for="edit-photo-input" class="photo-label">Cambiar foto</label>
+            <input
+              type="file"
+              id="edit-photo-input"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              class="visually-hidden"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="edit-username">Nombre de usuario</label>
+            <input
+              type="text"
+              id="edit-username"
+              name="username"
+              class="form-input"
+              maxlength="20"
+              autocomplete="username"
+            />
+            <span class="error-message" id="edit-username-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="edit-telefono">Teléfono</label>
+            <input
+              type="tel"
+              id="edit-telefono"
+              name="telefono"
+              class="form-input"
+              maxlength="20"
+              autocomplete="tel"
+            />
+            <span class="error-message" id="edit-telefono-error" role="alert"></span>
+          </div>
+
+          <div class="status-message" id="edit-profile-status" role="status" aria-live="polite"></div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn-primary" id="save-profile-btn">Guardar cambios</button>
+            <button
+              type="button"
+              class="btn-secondary"
+              data-close-dialog="edit-profile-dialog"
+            >
+              Cancelar
+            </button>
+          </div>
+
+          <button type="button" class="link-button" id="open-password-dialog">
+            Cambiar contraseña
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="change-password-dialog" hidden>
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="change-password-title"
+      >
+        <div class="modal-header">
+          <h2 id="change-password-title">Cambiar contraseña</h2>
+          <button
+            type="button"
+            class="icon-btn modal-close"
+            data-close-dialog="change-password-dialog"
+            aria-label="Cerrar cambio de contraseña"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="change-password-form" novalidate>
+          <div class="form-group">
+            <label class="field-label" for="password-current">Contraseña actual</label>
+            <input
+              type="password"
+              id="password-current"
+              name="current-password"
+              class="form-input"
+              autocomplete="current-password"
+            />
+            <span class="error-message" id="password-current-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="password-new">Nueva contraseña</label>
+            <input
+              type="password"
+              id="password-new"
+              name="new-password"
+              class="form-input"
+              autocomplete="new-password"
+            />
+            <span class="error-message" id="password-new-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="password-confirm">Repetir nueva contraseña</label>
+            <input
+              type="password"
+              id="password-confirm"
+              name="confirm-password"
+              class="form-input"
+              autocomplete="new-password"
+            />
+            <span class="error-message" id="password-confirm-error" role="alert"></span>
+          </div>
+
+          <div class="status-message" id="password-status" role="status" aria-live="polite"></div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn-primary" id="change-password-btn">
+              Actualizar contraseña
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              data-close-dialog="change-password-dialog"
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script type="module">
+      import {
+        apiChangePassword,
+        apiGetMe,
+        apiUpdateProfile,
+        clearStoredSession,
+        compressImageFile,
+        getProfilePayload,
+        getStoredToken,
+        isSafeImageDataUrl,
+        saveStoredToken,
+        validatePasswordForm,
+        validateProfileForm,
+      } from './src/perfil.js';
+
+      let token = getStoredToken();
+      let currentUser = null;
+      let pendingImage;
+
+      const headerName = document.getElementById('header-name');
+      const profileUsername = document.getElementById('profile-username');
+      const profilePhone = document.getElementById('profile-phone');
+      const profileStatus = document.getElementById('profile-status');
+      const profileAvatar = document.getElementById('profile-avatar');
+      const profileAvatarImg = document.getElementById('profile-avatar-img');
+      const profileAvatarPlaceholder = document.getElementById('profile-avatar-placeholder');
+
+      const editDialog = document.getElementById('edit-profile-dialog');
+      const editForm = document.getElementById('edit-profile-form');
+      const editUsername = document.getElementById('edit-username');
+      const editTelefono = document.getElementById('edit-telefono');
+      const editUsernameError = document.getElementById('edit-username-error');
+      const editTelefonoError = document.getElementById('edit-telefono-error');
+      const editStatus = document.getElementById('edit-profile-status');
+      const saveProfileBtn = document.getElementById('save-profile-btn');
+      const editPhotoInput = document.getElementById('edit-photo-input');
+      const editAvatarImg = document.getElementById('edit-avatar-img');
+      const editAvatarPlaceholder = document.getElementById('edit-avatar-placeholder');
+
+      const passwordDialog = document.getElementById('change-password-dialog');
+      const passwordForm = document.getElementById('change-password-form');
+      const passwordCurrent = document.getElementById('password-current');
+      const passwordNew = document.getElementById('password-new');
+      const passwordConfirm = document.getElementById('password-confirm');
+      const passwordCurrentError = document.getElementById('password-current-error');
+      const passwordNewError = document.getElementById('password-new-error');
+      const passwordConfirmError = document.getElementById('password-confirm-error');
+      const passwordStatus = document.getElementById('password-status');
+      const changePasswordBtn = document.getElementById('change-password-btn');
+
+      function setMessage(element, text, type = '') {
+        element.textContent = text;
+        element.classList.remove('success', 'error', 'visible');
+        if (text) {
+          element.classList.add('visible');
+          if (type) {
+            element.classList.add(type);
+          }
+        }
+      }
+
+      function setFieldError(input, errorEl, message) {
+        const hasError = Boolean(message);
+        input.classList.toggle('error', hasError);
+        errorEl.textContent = message || '';
+        errorEl.classList.toggle('visible', hasError);
+      }
+
+      function renderAvatar(imageEl, placeholderEl, dataUrl) {
+        if (isSafeImageDataUrl(dataUrl)) {
+          imageEl.src = dataUrl;
+          imageEl.hidden = false;
+          placeholderEl.hidden = true;
+        } else {
+          imageEl.removeAttribute('src');
+          imageEl.hidden = true;
+          placeholderEl.hidden = false;
+        }
+      }
+
+      function renderUser(user) {
+        headerName.textContent = user.username || '';
+        profileUsername.textContent = user.username || '';
+        profilePhone.textContent = user.telefono
+          ? `Teléfono: ${user.telefono}`
+          : 'Sin teléfono';
+        renderAvatar(profileAvatarImg, profileAvatarPlaceholder, user.imagen);
+      }
+
+      function openDialog(dialog, focusElement) {
+        dialog.hidden = false;
+        document.body.classList.add('modal-open');
+        if (focusElement) {
+          focusElement.focus();
+        }
+      }
+
+      function closeDialog(dialog) {
+        dialog.hidden = true;
+        if (editDialog.hidden && passwordDialog.hidden) {
+          document.body.classList.remove('modal-open');
+        }
+      }
+
+      function handleSessionExpired() {
+        clearStoredSession();
+        window.location.replace('login.html');
+      }
+
+      function clearEditErrors() {
+        setFieldError(editUsername, editUsernameError, '');
+        setFieldError(editTelefono, editTelefonoError, '');
+        setMessage(editStatus, '');
+      }
+
+      function clearPasswordErrors() {
+        setFieldError(passwordCurrent, passwordCurrentError, '');
+        setFieldError(passwordNew, passwordNewError, '');
+        setFieldError(passwordConfirm, passwordConfirmError, '');
+        setMessage(passwordStatus, '');
+      }
+
+      function openEditDialog() {
+        if (!currentUser) {
+          return;
+        }
+        pendingImage = undefined;
+        editPhotoInput.value = '';
+        editUsername.value = currentUser.username || '';
+        editTelefono.value = currentUser.telefono || '';
+        renderAvatar(editAvatarImg, editAvatarPlaceholder, currentUser.imagen);
+        clearEditErrors();
+        openDialog(editDialog, editUsername);
+      }
+
+      function openPasswordDialog() {
+        closeDialog(editDialog);
+        passwordForm.reset();
+        clearPasswordErrors();
+        openDialog(passwordDialog, passwordCurrent);
+      }
+
+      document.getElementById('open-profile-dialog').addEventListener('click', openEditDialog);
+      profileAvatar.addEventListener('click', openEditDialog);
+      profileAvatar.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openEditDialog();
+        }
+      });
+
+      document.querySelectorAll('[data-close-dialog]').forEach((button) => {
+        button.addEventListener('click', () => {
+          closeDialog(document.getElementById(button.dataset.closeDialog));
+        });
+      });
+
+      [editDialog, passwordDialog].forEach((dialog) => {
+        dialog.addEventListener('click', (event) => {
+          if (event.target === dialog) {
+            closeDialog(dialog);
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') {
+          return;
+        }
+        if (!passwordDialog.hidden) {
+          closeDialog(passwordDialog);
+        } else if (!editDialog.hidden) {
+          closeDialog(editDialog);
+        }
+      });
+
+      editPhotoInput.addEventListener('change', async (event) => {
+        const file = event.target.files?.[0];
+        if (!file) {
+          return;
+        }
+
+        setMessage(editStatus, 'Procesando imagen...');
+        try {
+          const compressed = await compressImageFile(file);
+          pendingImage = compressed;
+          renderAvatar(editAvatarImg, editAvatarPlaceholder, compressed);
+          setMessage(editStatus, '');
+        } catch (error) {
+          editPhotoInput.value = '';
+          setMessage(editStatus, error.message || 'No se pudo procesar la imagen.', 'error');
+        }
+      });
+
+      editForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        clearEditErrors();
+
+        const values = {
+          username: editUsername.value,
+          telefono: editTelefono.value,
+        };
+        const errors = validateProfileForm(values);
+        setFieldError(editUsername, editUsernameError, errors.username || '');
+        setFieldError(editTelefono, editTelefonoError, errors.telefono || '');
+
+        if (Object.keys(errors).length > 0) {
+          return;
+        }
+
+        saveProfileBtn.disabled = true;
+        saveProfileBtn.textContent = 'Guardando...';
+
+        try {
+          const payload = getProfilePayload({ ...values, imagen: pendingImage });
+          const { ok, status, data } = await apiUpdateProfile(token, payload);
+
+          if (ok) {
+            currentUser = data.user;
+            if (data.token) {
+              token = data.token;
+              saveStoredToken(token);
+            }
+            renderUser(currentUser);
+            closeDialog(editDialog);
+            setMessage(profileStatus, 'Perfil actualizado correctamente.', 'success');
+          } else if (status === 401) {
+            handleSessionExpired();
+          } else {
+            setMessage(editStatus, data.error || 'No se pudo guardar el perfil.', 'error');
+          }
+        } catch {
+          setMessage(
+            editStatus,
+            'No se pudo conectar con el servidor. Inténtalo de nuevo.',
+            'error'
+          );
+        } finally {
+          saveProfileBtn.disabled = false;
+          saveProfileBtn.textContent = 'Guardar cambios';
+        }
+      });
+
+      document.getElementById('open-password-dialog').addEventListener('click', openPasswordDialog);
+
+      passwordForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        clearPasswordErrors();
+
+        const values = {
+          currentPassword: passwordCurrent.value,
+          newPassword: passwordNew.value,
+          confirmPassword: passwordConfirm.value,
+        };
+        const errors = validatePasswordForm(values);
+        setFieldError(passwordCurrent, passwordCurrentError, errors.currentPassword || '');
+        setFieldError(passwordNew, passwordNewError, errors.newPassword || '');
+        setFieldError(passwordConfirm, passwordConfirmError, errors.confirmPassword || '');
+
+        if (Object.keys(errors).length > 0) {
+          return;
+        }
+
+        changePasswordBtn.disabled = true;
+        changePasswordBtn.textContent = 'Actualizando...';
+
+        try {
+          const { ok, status, data } = await apiChangePassword(token, {
+            currentPassword: values.currentPassword,
+            newPassword: values.newPassword,
+          });
+
+          if (ok) {
+            passwordForm.reset();
+            setMessage(
+              passwordStatus,
+              data.message || 'Contraseña actualizada correctamente.',
+              'success'
+            );
+          } else if (status === 401 && /contraseña actual/i.test(data.error || '')) {
+            setFieldError(
+              passwordCurrent,
+              passwordCurrentError,
+              data.error || 'La contraseña actual no es correcta.'
+            );
+          } else if (status === 401) {
+            handleSessionExpired();
+          } else {
+            setMessage(
+              passwordStatus,
+              data.error || 'No se pudo actualizar la contraseña.',
+              'error'
+            );
+          }
+        } catch {
+          setMessage(
+            passwordStatus,
+            'No se pudo conectar con el servidor. Inténtalo de nuevo.',
+            'error'
+          );
+        } finally {
+          changePasswordBtn.disabled = false;
+          changePasswordBtn.textContent = 'Actualizar contraseña';
+        }
+      });
+
+      async function loadProfile() {
+        if (!token) {
+          handleSessionExpired();
+          return;
+        }
+
+        try {
+          const { ok, status, data } = await apiGetMe(token);
+          if (ok) {
+            currentUser = data.user;
+            renderUser(currentUser);
+            setMessage(profileStatus, '');
+          } else if (status === 401) {
+            handleSessionExpired();
+          } else {
+            setMessage(
+              profileStatus,
+              data.error || 'No se pudo cargar el perfil.',
+              'error'
+            );
+          }
+        } catch {
+          setMessage(
+            profileStatus,
+            'No se pudo conectar con el servidor.',
+            'error'
+          );
+        }
+      }
+
+      loadProfile();
+    </script>
   </body>
 </html>

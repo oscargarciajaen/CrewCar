@@ -93,6 +93,46 @@ describe('PATCH /api/auth/password', () => {
     expect(user.contraseña).toBe(hashAntes);
   });
 
+  it('acepta una nueva contraseña con mayúscula y número aunque no tenga carácter especial', async () => {
+    const res = await request(app)
+      .patch('/api/auth/password')
+      .set('Authorization', `Bearer ${tokenValido}`)
+      .send({
+        contraseñaActual: CONTRASEÑA_ACTUAL,
+        contraseñaNueva: 'NUEVACLAVE2026',
+      });
+
+    expect(res.status).toBe(200);
+    const user = await User.findById('mock-id-password');
+    expect(await bcrypt.compare('NUEVACLAVE2026', user.contraseña)).toBe(true);
+  });
+
+  it('rechaza una nueva contraseña sin mayúscula', async () => {
+    const res = await request(app)
+      .patch('/api/auth/password')
+      .set('Authorization', `Bearer ${tokenValido}`)
+      .send({
+        contraseñaActual: CONTRASEÑA_ACTUAL,
+        contraseñaNueva: 'nuevaclave2026#',
+      });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toContain('requisitos');
+  });
+
+  it('rechaza una nueva contraseña sin número ni carácter especial', async () => {
+    const res = await request(app)
+      .patch('/api/auth/password')
+      .set('Authorization', `Bearer ${tokenValido}`)
+      .send({
+        contraseñaActual: CONTRASEÑA_ACTUAL,
+        contraseñaNueva: 'NuevaClaveSegura',
+      });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toContain('requisitos');
+  });
+
   it('responde 400 cuando la nueva contraseña no cumple los requisitos', async () => {
     const res = await request(app)
       .patch('/api/auth/password')

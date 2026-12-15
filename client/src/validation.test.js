@@ -71,6 +71,10 @@ describe('Validaciones de registro', () => {
       'ClaveSegura1@',
       'Prueba123#',
       'MiPass2026!',
+      'ABCDEFG1',
+      'ABCDEFG!',
+      'Abcdefg1',
+      'Abcdefgh!',
     ])('acepta contraseñas válidas: %s', (value) => {
       expect(REGEX_PASSWORD.test(value)).toBe(true);
     });
@@ -79,14 +83,11 @@ describe('Validaciones de registro', () => {
       '', // vacío
       'abc', // muy corto
       'abcdefgh', // sin mayúscula, sin número, sin especial
-      'ABCDEFGH', // sin minúscula, sin número, sin especial
-      'Abcdefgh', // sin número, sin especial
-      'Abcdefg1', // sin carácter especial
-      'ABCDEFG1', // sin minúscula, sin especial
-      'abcdefg1', // sin mayúscula, sin especial
-      'ABCDEFG!', // sin minúscula, sin número
-      'abcdefg!', // sin mayúscula, sin número
-      'Abcdefgh!', // sin número
+      'ABCDEFGH', // sin número ni especial
+      'Abcdefgh', // sin número ni especial
+      'abcdefg1', // sin mayúscula
+      'abcdefg!', // sin mayúscula
+      'Abcdefgh', // sin número ni especial
     ])('rechaza contraseñas inválidas: %s', (value) => {
       expect(REGEX_PASSWORD.test(value)).toBe(false);
     });
@@ -103,10 +104,10 @@ describe('Validaciones de registro', () => {
     });
 
     test.each([
-      ['corta1!', 'Mínimo 8 caracteres: una mayúscula, una minúscula, un número y un carácter especial.'],
-      ['ABCDEFGH', 'Mínimo 8 caracteres: una mayúscula, una minúscula, un número y un carácter especial.'],
-      ['Abcdefgh', 'Mínimo 8 caracteres: una mayúscula, una minúscula, un número y un carácter especial.'],
-      ['Abcdefg1', 'Mínimo 8 caracteres: una mayúscula, una minúscula, un número y un carácter especial.'],
+      ['corta1!', 'Mínimo 8 caracteres, al menos una mayúscula y un número o carácter especial.'],
+      ['ABCDEFGH', 'Mínimo 8 caracteres, al menos una mayúscula y un número o carácter especial.'],
+      ['Abcdefgh', 'Mínimo 8 caracteres, al menos una mayúscula y un número o carácter especial.'],
+      ['abcdefg1', 'Mínimo 8 caracteres, al menos una mayúscula y un número o carácter especial.'],
     ])('devuelve error descriptivo para: %s', (value, expected) => {
       expect(validatePassword(value)).toBe(expected);
     });
