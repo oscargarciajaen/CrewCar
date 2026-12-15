@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amigos - CrewCar</title>
+    <link rel="stylesheet" href="public/amigos.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="friends-header">
+        <button type="button" class="btn-back" id="btn-back" aria-label="Volver">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h1 class="friends-title">Amigos</h1>
+      </header>
+
+      <div class="search-bar">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Buscar usuarios…"
+          aria-label="Buscar usuarios registrados"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="friends-content">
+        <section class="search-section" aria-label="Buscar usuarios">
+          <div class="section-label">
+            <span>Buscar usuarios</span>
+            <span class="count-badge" id="search-count">0</span>
+          </div>
+          <div id="search-results" class="user-list"></div>
+        </section>
+
+        <section class="friends-section" aria-label="Mis amigos">
+          <div class="section-label">
+            <span>Mis amigos</span>
+            <span class="count-badge" id="friends-count">0</span>
+          </div>
+          <div id="friends-list" class="user-list"></div>
+        </section>
+
+        <section class="notifications-section" aria-label="Solicitudes recibidas">
+          <div class="section-label">
+            <span>Solicitudes recibidas</span>
+            <span class="count-badge" id="notifications-count">0</span>
+          </div>
+          <div id="notifications-list"></div>
+        </section>
+      </div>
+
+      <nav class="bottom-bar" aria-label="Navegación principal">
+        <div class="nav-pill">
+          <button type="button" class="icon-btn" aria-label="Mapa">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5 9 4.5z" />
+              <path d="M9 4.5v13M15 6.5v13" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Inicio">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 10.5 12 4l8 6.5" />
+              <path d="M6 9.5V20h12V9.5" />
+              <path d="M10 20v-5h4v5" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Mensajes">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 4.5H4A1.5 1.5 0 0 0 2.5 6v9A1.5 1.5 0 0 0 4 16.5h3V20l4.5-3.5H20a1.5 1.5 0 0 0 1.5-1.5V6A1.5 1.5 0 0 0 20 4.5z"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <script type="module">
+      import {
+        apiSearchUsers,
+        apiSendFriendRequest,
+        apiGetFriends,
+        apiGetNotifications,
+        apiRespondNotification,
+        handleSessionExpired,
+      } from './src/amigos.js';
+      import { getStoredToken, clearStoredSession } from './src/perfil.js';
+
+      let token = getStoredToken();
+      let debounceTimer = null;
+
+      const btnBack = document.getElementById('btn-back');
+      const searchInput = document.getElementById('search-input');
+      const searchCount = document.getElementById('search-count');
+      const searchResults = document.getElementById('search-results');
+      const friendsCount = document.getElementById('friends-count');
+      const friendsList = document.getElementById('friends-list');
+      const notificationsCount = document.getElementById('notifications-count');
+      const notificationsList = document.getElementById('notifications-list');
+
+      function setMessage(container, text, type = '') {
+        container.textContent = text;
+        container.className = 'empty-state';
+        if (text) {
+          container.classList.add('visible');
+          if (type) {
+            container.classList.add(type);
+          }
+        }
+      }
+
+      function renderAvatar(name) {
+        const initials = name
+          .split(' ')
+          .map((part) => part[0])
+          .join('')
+          .toUpperCase()
+          .slice(0, 2);
+        return initials || '?';
+      }
+
+      function renderUserCard(user, onAdd) {
+        const card = document.createElement('div');
+        card.className = 'user-card';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'user-avatar';
+        avatar.textContent = renderAvatar(user.username);
+
+        const info = document.createElement('div');
+        info.className = 'user-info';
+
+        const usernameEl = document.createElement('div');
+        usernameEl.className = 'user-username';
+        usernameEl.textContent = user.username || '';
+
+        const correoEl = document.createElement('div');
+        correoEl.className = 'user-correo';
+        correoEl.textContent = user.correo || '';
+
+        info.appendChild(usernameEl);
+        info.appendChild(correoEl);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-add-friend';
+        btn.textContent = 'Añadir amigo';
+        btn.addEventListener('click', async () => {
+          const disabledBefore = btn.disabled;
+          btn.disabled = true;
+          btn.textContent = 'Enviando…';
+          try {
+            const { ok, status, data } = await apiSendFriendRequest(
+              token,
+              user._id
+            );
+            if (ok) {
+              btn.className = 'btn-add-friend btn-added';
+              btn.textContent = 'Solicitud enviada';
+              btn.disabled = true;
+              if (onAdd) onAdd(user);
+            } else if (status === 401) {
+              handleSessionExpired();
+            } else {
+              btn.disabled = false;
+              btn.textContent = 'Añadir amigo';
+              setMessage(
+                searchResults,
+                data.error || 'No se pudo enviar la solicitud.',
+                'error'
+              );
+            }
+          } catch {
+            btn.disabled = false;
+            btn.textContent = 'Añadir amigo';
+            setMessage(
+              searchResults,
+              'No se pudo conectar con el servidor.',
+              'error'
+            );
+          }
+        });
+
+        card.appendChild(avatar);
+        card.appendChild(info);
+        card.appendChild(btn);
+        return card;
+      }
+
+      function renderFriendCard(friend) {
+        const card = document.createElement('div');
+        card.className = 'user-card';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'user-avatar';
+        avatar.textContent = renderAvatar(friend.username);
+
+        const info = document.createElement('div');
+        info.className = 'user-info';
+
+        const usernameEl = document.createElement('div');
+        usernameEl.className = 'user-username';
+        usernameEl.textContent = friend.username || '';
+
+        const correoEl = document.createElement('div');
+        correoEl.className = 'user-correo';
+        correoEl.textContent = friend.correo || '';
+
+        info.appendChild(usernameEl);
+        info.appendChild(correoEl);
+
+        card.appendChild(avatar);
+        card.appendChild(info);
+        return card;
+      }
+
+      function renderNotificationCard(notif) {
+        const card = document.createElement('div');
+        card.className = 'notification-card';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'user-avatar';
+        avatar.textContent = renderAvatar(notif.from.username);
+
+        const info = document.createElement('div');
+        info.className = 'user-info';
+
+        const usernameEl = document.createElement('div');
+        usernameEl.className = 'user-username';
+        usernameEl.textContent = `${notif.from.username} te envió una solicitud de amistad`;
+
+        info.appendChild(usernameEl);
+
+        const actions = document.createElement('div');
+        actions.className = 'notification-actions';
+
+        const btnAccept = document.createElement('button');
+        btnAccept.type = 'button';
+        btnAccept.className = 'btn-accept';
+        btnAccept.textContent = 'Aceptar';
+        btnAccept.addEventListener('click', async () => {
+          btnAccept.disabled = true;
+          btnReject.disabled = true;
+          try {
+            const { ok, status } = await apiRespondNotification(
+              token,
+              notif.id,
+              'accept'
+            );
+            if (ok) {
+              card.remove();
+              updateCounts();
+              await loadFriends();
+            } else if (status === 401) {
+              handleSessionExpired();
+            } else {
+              btnAccept.disabled = false;
+              btnReject.disabled = false;
+            }
+          } catch {
+            btnAccept.disabled = false;
+            btnReject.disabled = false;
+          }
+        });
+
+        const btnReject = document.createElement('button');
+        btnReject.type = 'button';
+        btnReject.className = 'btn-reject';
+        btnReject.textContent = 'Rechazar';
+        btnReject.addEventListener('click', async () => {
+          btnAccept.disabled = true;
+          btnReject.disabled = true;
+          try {
+            const { ok, status } = await apiRespondNotification(
+              token,
+              notif.id,
+              'reject'
+            );
+            if (ok) {
+              card.remove();
+              updateCounts();
+            } else if (status === 401) {
+              handleSessionExpired();
+            } else {
+              btnAccept.disabled = false;
+              btnReject.disabled = false;
+            }
+          } catch {
+            btnAccept.disabled = false;
+            btnReject.disabled = false;
+          }
+        });
+
+        actions.appendChild(btnAccept);
+        actions.appendChild(btnReject);
+
+        card.appendChild(avatar);
+        card.appendChild(info);
+        card.appendChild(actions);
+        return card;
+      }
+
+      function updateCounts() {
+        const searchTotal = searchResults.children.length;
+        const friendsTotal = friendsList.children.length;
+        const notifTotal = notificationsList.children.length;
+        searchCount.textContent = searchTotal;
+        friendsCount.textContent = friendsTotal;
+        notificationsCount.textContent = notifTotal;
+      }
+
+      function showEmpty(container, text) {
+        container.innerHTML = '';
+        setMessage(container, text);
+      }
+
+      async function searchUsers() {
+        const term = searchInput.value.trim();
+        try {
+          const { ok, status, data } = await apiSearchUsers(token, term);
+          if (ok) {
+            searchResults.innerHTML = '';
+            if (data.length === 0) {
+              showEmpty(
+                searchResults,
+                term ? 'No se encontraron usuarios' : 'Escribe para buscar usuarios'
+              );
+            } else {
+              data.forEach((user) => {
+                searchResults.appendChild(renderUserCard(user));
+              });
+            }
+            updateCounts();
+          } else if (status === 401) {
+            handleSessionExpired();
+          } else {
+            showEmpty(searchResults, data.error || 'Error al buscar usuarios.', 'error');
+          }
+        } catch {
+          showEmpty(searchResults, 'No se pudo conectar con el servidor.', 'error');
+        }
+      }
+
+      async function loadFriends() {
+        try {
+          const { ok, status, data } = await apiGetFriends(token);
+          if (ok) {
+            friendsList.innerHTML = '';
+            if (data.length === 0) {
+              showEmpty(friendsList, 'Todavía no tienes amigos.');
+            } else {
+              data.forEach((friend) => {
+                friendsList.appendChild(renderFriendCard(friend));
+              });
+            }
+            updateCounts();
+          } else if (status === 401) {
+            handleSessionExpired();
+          } else {
+            showEmpty(friendsList, data.error || 'Error al cargar amigos.', 'error');
+          }
+        } catch {
+          showEmpty(friendsList, 'No se pudo conectar con el servidor.', 'error');
+        }
+      }
+
+      async function loadNotifications() {
+        try {
+          const { ok, status, data } = await apiGetNotifications(token);
+          if (ok) {
+            notificationsList.innerHTML = '';
+            if (data.length === 0) {
+              showEmpty(notificationsList, 'No tienes solicitudes pendientes.');
+            } else {
+              data.forEach((notif) => {
+                notificationsList.appendChild(renderNotificationCard(notif));
+              });
+            }
+            updateCounts();
+          } else if (status === 401) {
+            handleSessionExpired();
+          } else {
+            showEmpty(
+              notificationsList,
+              data.error || 'Error al cargar notificaciones.',
+              'error'
+            );
+          }
+        } catch {
+          showEmpty(notificationsList, 'No se pudo conectar con el servidor.', 'error');
+        }
+      }
+
+      async function loadAll() {
+        await loadFriends();
+        await loadNotifications();
+        // No auto-search on load; user types to search
+        searchResults.innerHTML = '';
+        updateCounts();
+      }
+
+      btnBack.addEventListener('click', () => {
+        window.location.replace('perfil.html');
+      });
+
+      searchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(searchUsers, 300);
+      });
+
+      searchInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          clearTimeout(debounceTimer);
+          searchUsers();
+        }
+      });
+
+      if (!token) {
+        handleSessionExpired();
+      } else {
+        loadAll();
+      }
+    </script>
+  </body>
+</html>

@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import bcrypt from 'bcrypt';
 
 // Mock del modelo User con BD simulada expuesta para limpieza e inspección
 vi.mock('../../models/user.js', () => {
@@ -34,7 +35,7 @@ import request from 'supertest';
 import User from '../../models/user.js';
 import app from '../../app.js';
 
-const HASH_CLIENTE = '$2a$10$hashgeneradoporelcliente';
+const CONTRASEÑA_TEXTO_PLANO = 'MiPass2026!';
 
 process.env.JWT_SECRET = 'test-secret-register';
 
@@ -45,11 +46,11 @@ beforeEach(() => {
 });
 
 describe('POST /api/auth/register', () => {
-  it('crea un usuario con campos obligatorios y opcionales, respondiendo 201 sin la contraseña', async () => {
+  it('crea un usuario con campos obligatorios y opcionales, hasheando la contraseña en el servidor y respondiendo 201', async () => {
     const payload = {
       username: 'juan',
       correo: 'juan@example.com',
-      contraseña: HASH_CLIENTE,
+      contraseña: CONTRASEÑA_TEXTO_PLANO,
       telefono: '600000000',
       imagen: 'data:image/png;base64,iVBORw0KGgo=',
     };
@@ -62,20 +63,43 @@ describe('POST /api/auth/register', () => {
       imagen: 'data:image/png;base64,iVBORw0KGgo=',
     });
     expect(res.body.user).not.toHaveProperty('contraseña');
-    // El servidor guarda exactamente lo que llega (hash ya encriptado del cliente)
-    expect(User.create).toHaveBeenCalledWith(
-      expect.objectContaining({ contraseña: HASH_CLIENTE })
-    );
+
+    const creadoCon = User.create.mock.calls[0][0];
+    expect(creadoCon.contraseña).toMatch(/^\$2[ab]\$/);
+    expect(creadoCon.contraseña).not.toBe(CONTRASEÑA_TEXTO_PLANO);
+    expect(await bcrypt.compare(CONTRASEÑA_TEXTO_PLANO, creadoCon.contraseña)).toBe(true);
   });
 
   it('responde 201 cuando no se envian los campos opcionales telefono e imagen', async () => {
     const res = await request(app).post('/api/auth/register').send({
       username: 'ana',
       correo: 'ana@example.com',
-      contraseña: HASH_CLIENTE,
+      contraseña: CONTRASEÑA_TEXTO_PLANO,
     });
     expect(res.status).toBe(201);
     expect(res.body.user.username).toBe('ana');
+  });
+
+  it('responde 400 cuando la contraseña no cumple los requisitos de seguridad', async () => {
+    const res = await request(app).post('/api/auth/register').send({
+      username: 'juan',
+      correo: 'juan@example.com',
+      contraseña: 'corta',
+    });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toContain('requisitos de seguridad');
+    expect(User.create).not.toHaveBeenCalled();
+  });
+
+  it('responde 400 cuando la contraseña carece de mayuscula, numero o caracter especial', async () => {
+    const res = await request(app).post('/api/auth/register').send({
+      username: 'juan',
+      correo: 'juan@example.com',
+      contraseña: 'sinmayusculas123!',
+    });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toContain('requisitos de seguridad');
+    expect(User.create).not.toHaveBeenCalled();
   });
 
   it('responde 400 cuando faltan campos obligatorios', async () => {
@@ -89,7 +113,7 @@ describe('POST /api/auth/register', () => {
     const res = await request(app).post('/api/auth/register').send({
       username: 'juan',
       correo: 'juan@example.com',
-      contraseña: HASH_CLIENTE,
+      contraseña: CONTRASEÑA_TEXTO_PLANO,
     });
     expect(res.status).toBe(409);
     expect(res.body.error).toContain('ya están registrados');
@@ -101,7 +125,7 @@ describe('POST /api/auth/register', () => {
     const res = await request(app).post('/api/auth/register').send({
       username: 'usuario-500',
       correo: 'usuario500@example.com',
-      contraseña: HASH_CLIENTE,
+      contraseña: CONTRASEÑA_TEXTO_PLANO,
     });
     expect(res.status).toBe(500);
     expect(res.body.error).toBe('Error interno del servidor');

@@ -38,7 +38,7 @@ import request from 'supertest';
 import User from '../../models/user.js';
 import app from '../../app.js';
 
-const HASH_CLIENTE = '$2a$10$hashgeneradoporelcliente';
+const CONTRASEÑA_SESION = 'SesionPass2026!';
 const TEST_IMAGE_BASE64 = 'data:image/png;base64,iVBORw0KGgo=';
 
 process.env.JWT_SECRET = 'test-secret-session';
@@ -56,7 +56,7 @@ describe('Flujo de sesion: registro -> token -> /me (sesion activa)', () => {
     const payloadRegistro = {
       username: 'usuario_sesion',
       correo: 'sesion@example.com',
-      contraseña: HASH_CLIENTE,
+      contraseña: CONTRASEÑA_SESION,
       telefono: '612345678',
       imagen: TEST_IMAGE_BASE64,
     };

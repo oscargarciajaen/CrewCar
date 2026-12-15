@@ -53,14 +53,11 @@ beforeEach(() => {
 });
 
 describe('Integracion con Supertest: registro y sesion activa', () => {
-  it('registro devuelve token y los datos del usuario llegan a la BD (contraseña hasheada, sin texto plano)', async () => {
-    // El cliente encripta la contraseña antes de enviar (simulando bcryptjs del navegador)
-    const contraseñaEncriptada = await bcrypt.hash(PASSWORD_TEXTO_PLANO, 10);
-
+  it('registro devuelve token y los datos del usuario llegan a la BD (contraseña hasheada por el servidor, sin texto plano)', async () => {
     const payload = {
       username: 'usuario_integracion',
       correo: 'integracion@example.com',
-      contraseña: contraseñaEncriptada,
+      contraseña: PASSWORD_TEXTO_PLANO,
       telefono: '612345678',
       imagen: TEST_IMAGE_BASE64,
     };
@@ -79,22 +76,21 @@ describe('Integracion con Supertest: registro y sesion activa', () => {
     });
     expect(res.body.user).not.toHaveProperty('contraseña');
 
-    // Verificar que en la BD solo queda el hash, nunca el texto plano
+    // Verificar que en la BD solo queda un hash bcrypt, nunca el texto plano
     const guardadoEnDb = User.__getDb()[0];
-    expect(guardadoEnDb.contraseña).toBe(contraseñaEncriptada);
+    expect(guardadoEnDb.contraseña).toMatch(/^\$2[ab]\$/);
     expect(guardadoEnDb.contraseña).not.toBe(PASSWORD_TEXTO_PLANO);
+    expect(await bcrypt.compare(PASSWORD_TEXTO_PLANO, guardadoEnDb.contraseña)).toBe(true);
     expect(guardadoEnDb.imagen).toBe(TEST_IMAGE_BASE64);
   });
 
   it('despues del registro, el token permite acceder a /me (sesion activa)', async () => {
-    const contraseñaEncriptada = await bcrypt.hash(PASSWORD_TEXTO_PLANO, 10);
-
     const resRegistro = await request(app)
       .post('/api/auth/register')
       .send({
         username: 'usuario_sesion_integ',
         correo: 'sesioninteg@example.com',
-        contraseña: contraseñaEncriptada,
+        contraseña: PASSWORD_TEXTO_PLANO,
       });
 
     expect(resRegistro.status).toBe(201);
@@ -125,14 +121,12 @@ describe('Integracion con Supertest: registro y sesion activa', () => {
   });
 
   it('logout con token valido responde 200', async () => {
-    const contraseñaEncriptada = await bcrypt.hash(PASSWORD_TEXTO_PLANO, 10);
-
     const resRegistro = await request(app)
       .post('/api/auth/register')
       .send({
         username: 'usuario_logout_integ',
         correo: 'logoutinteg@example.com',
-        contraseña: contraseñaEncriptada,
+        contraseña: PASSWORD_TEXTO_PLANO,
       });
 
     const token = resRegistro.body.token;
@@ -156,14 +150,12 @@ describe('Integracion con Supertest: registro y sesion activa', () => {
   });
 
   it('registro falla (409) si el username o correo ya existen', async () => {
-    const contraseñaEncriptada = await bcrypt.hash(PASSWORD_TEXTO_PLANO, 10);
-
     await request(app)
       .post('/api/auth/register')
       .send({
         username: 'usuario_duplicado',
         correo: 'duplicado@example.com',
-        contraseña: contraseñaEncriptada,
+        contraseña: PASSWORD_TEXTO_PLANO,
       });
 
     const res = await request(app)
@@ -171,7 +163,7 @@ describe('Integracion con Supertest: registro y sesion activa', () => {
       .send({
         username: 'usuario_duplicado',
         correo: 'otro@example.com',
-        contraseña: contraseñaEncriptada,
+        contraseña: PASSWORD_TEXTO_PLANO,
       });
 
     expect(res.status).toBe(409);
