@@ -31,9 +31,7 @@
             maxlength="20"
             placeholder=""
           />
-          <span class="error-message" id="username-error">
-            Máximo 20 caracteres. Solo letras, números, puntos y barras bajas.
-          </span>
+          <p class="error-message" id="username-error" role="alert" aria-live="polite"></p>
         </div>
 
         <div class="form-group">
@@ -45,9 +43,7 @@
             class="form-input"
             placeholder=""
           />
-          <span class="error-message" id="password-error">
-            Mínimo 8 caracteres: al menos una mayúscula, una minúscula, un número y un carácter especial.
-          </span>
+          <p class="error-message" id="password-error" role="alert" aria-live="polite"></p>
         </div>
 
         <div class="form-group">
@@ -61,9 +57,7 @@
             class="form-input"
             placeholder=""
           />
-          <span class="error-message" id="confirm-password-error">
-            Las contraseñas deben coincidir.
-          </span>
+          <p class="error-message" id="confirm-password-error" role="alert" aria-live="polite"></p>
         </div>
 
         <div class="form-group">
@@ -75,9 +69,7 @@
             class="form-input"
             placeholder=""
           />
-          <span class="error-message" id="email-error">
-            Ingresa un correo electrónico válido.
-          </span>
+          <p class="error-message" id="email-error" role="alert" aria-live="polite"></p>
         </div>
 
         <div class="form-group">
@@ -89,33 +81,31 @@
             class="form-input"
             placeholder=""
           />
-          <span class="error-message" id="phone-error">
-            Ingresa un número de teléfono válido.
-          </span>
+          <p class="error-message" id="phone-error" role="alert" aria-live="polite"></p>
         </div>
 
         <button type="submit" class="btn-primary">Confirmar</button>
       </form>
+
+      <div class="status-message" id="status-message"></div>
 
       <div class="links">
         <span>¿Tienes cuenta?</span>
         <a href="login.html">Inicia sesión</a>
       </div>
 
-      <div class="status-message" id="status-message"></div>
     </div>
 
     <input type="file" id="foto-input" accept="image/*" class="visually-hidden" />
 
     <script type="module">
-      import bcrypt from 'bcryptjs';
       import {
         validateUsername,
         validatePassword,
         validateConfirmPassword,
         validateEmail,
         validatePhone,
-      } from './validation.js';
+      } from './src/validation.js';
 
       // --- Gestión de foto de perfil (base64) ---
       const profilePicture = document.getElementById('profile-picture');
@@ -147,7 +137,9 @@
         reader.onload = (e) => {
           imagenBase64 = e.target.result; // Data URL: data:image/png;base64,...
           profileImg.src = imagenBase64;
+          profileImg.alt = 'Vista previa de la foto de perfil';
           profilePicture.classList.add('has-image');
+          addPhotoText.textContent = 'Cambiar Foto';
         };
         reader.readAsDataURL(file);
       });
@@ -168,6 +160,15 @@
         { id: 'email', errorId: 'email-error', validate: validateEmail },
         { id: 'phone', errorId: 'phone-error', validate: validatePhone },
       ];
+
+      const touchedFields = new Set();
+
+      function hideError(field) {
+        const errorEl = document.getElementById(field.errorId);
+        const inputEl = document.getElementById(field.id);
+        errorEl.classList.remove('visible');
+        inputEl.classList.remove('error');
+      }
 
       function showError(field) {
         const errorEl = document.getElementById(field.errorId);
@@ -195,40 +196,48 @@
         statusMessage.classList.add('visible', type);
       }
 
-      // Validar en tiempo real al perder el foco
+      function revalidateConfirmPassword() {
+        const confirmField = fields.find((field) => field.id === 'confirm-password');
+        const confirmInput = document.getElementById('confirm-password');
+        const shouldValidate =
+          touchedFields.has('confirm-password') ||
+          confirmInput.value !== '' ||
+          confirmInput.classList.contains('error');
+
+        if (shouldValidate) {
+          showError(confirmField);
+        }
+      }
+
+      // Validar en tiempo real y al perder el foco
       fields.forEach((field) => {
         const input = document.getElementById(field.id);
 
         input.addEventListener('blur', () => {
+          touchedFields.add(field.id);
           showError(field);
+          if (field.id === 'password') {
+            revalidateConfirmPassword();
+          }
         });
 
         input.addEventListener('input', () => {
-          if (input.classList.contains('error')) {
-            const error = field.validate(input.value);
-            if (!error) {
-              const errorEl = document.getElementById(field.errorId);
-              errorEl.classList.remove('visible');
-              input.classList.remove('error');
-            }
+          clearStatus();
+          const shouldValidate =
+            touchedFields.has(field.id) ||
+            input.value.trim() !== '' ||
+            input.classList.contains('error');
+
+          if (shouldValidate) {
+            showError(field);
+          } else {
+            hideError(field);
+          }
+
+          if (field.id === 'password') {
+            revalidateConfirmPassword();
           }
         });
-      });
-
-      // Validar confirmación cuando cambie la contraseña principal
-      document.getElementById('password').addEventListener('input', () => {
-        const confirmInput = document.getElementById('confirm-password');
-        if (confirmInput.value && confirmInput.classList.contains('error')) {
-          const error = validateConfirmPassword(
-            confirmInput.value,
-            document.getElementById('password').value
-          );
-          if (!error) {
-            const errorEl = document.getElementById('confirm-password-error');
-            errorEl.classList.remove('visible');
-            confirmInput.classList.remove('error');
-          }
-        }
       });
 
       // --- Envío al servidor ---
@@ -238,6 +247,7 @@
 
         let hasError = false;
         fields.forEach((field) => {
+          touchedFields.add(field.id);
           if (showError(field)) {
             hasError = true;
           }
@@ -251,20 +261,30 @@
         button.disabled = true;
         button.textContent = 'Enviando...';
 
+        async function leerRespuestaJson(resp) {
+          const texto = await resp.text();
+          if (!texto) {
+            throw new Error(`El servidor respondió vacío (${resp.status}).`);
+          }
+          try {
+            return JSON.parse(texto);
+          } catch {
+            throw new Error(`Respuesta invalida del servidor (${resp.status}): ${texto.slice(0, 200)}`);
+          }
+        }
+
         try {
-          // Encriptar la contraseña en el CLIENTE antes de enviar (nunca viaja en texto plano)
-          const passwordTextoPlano = document.getElementById('password').value;
-          const contraseñaEncriptada = await bcrypt.hash(passwordTextoPlano, 10);
+          const contraseñaTextoPlano = document.getElementById('password').value;
 
           const payload = {
             username: document.getElementById('username').value,
             correo: document.getElementById('email').value,
-            contraseña: contraseñaEncriptada,
+            contraseña: contraseñaTextoPlano,
             telefono: document.getElementById('phone').value || undefined,
             imagen: imagenBase64 || undefined,
           };
 
-          const response = await fetch('http://localhost:3000/api/auth/register', {
+          const response = await fetch('/api/auth/register', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -272,27 +292,29 @@
             body: JSON.stringify(payload),
           });
 
-          const data = await response.json();
+          const data = await leerRespuestaJson(response);
 
           if (response.ok) {
-            // Guardar token de sesion en localStorage para que la sesion se mantenga activa
-            const token = data.token;
-            const usuario = data.user;
-            if (token && usuario) {
-              localStorage.setItem('crewcar_token', token);
-              localStorage.setItem('crewcar_usuario', JSON.stringify(usuario));
+            // Guardar solo el token de sesion; los datos del perfil se consultan a la API
+            if (data.token) {
+              localStorage.setItem('crewcar_token', data.token);
             }
 
-            setStatus('Registro exitoso. Sesion iniciada automáticamente.', 'success');
+            setStatus('Usuario registrado correctamente.', 'success');
             form.reset();
             imagenBase64 = null;
             profilePicture.classList.remove('has-image');
-            profileImg.src = '';
+            profileImg.removeAttribute('src');
+            profileImg.alt = 'Foto de perfil';
+            addPhotoText.textContent = 'Añadir Foto';
+            setTimeout(() => {
+              window.location.assign('perfil.html');
+            }, 900);
           } else {
             setStatus(data.error || 'Error al registrar el usuario.', 'error');
           }
         } catch (error) {
-          setStatus('No se pudo conectar con el servidor. Inténtalo de nuevo.', 'error');
+          setStatus(error.message || 'No se pudo conectar con el servidor. Inténtalo de nuevo.', 'error');
           console.error(error);
         } finally {
           button.disabled = false;

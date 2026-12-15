@@ -1,6 +1,6 @@
 // Expresiones regulares de validación
 export const REGEX_USERNAME = /^[a-zA-Z0-9_.]{1,20}$/;
-export const REGEX_PASSWORD = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).{8,}$/;
+export const REGEX_PASSWORD = /^(?=.*[A-Z])(?=.*(?:\d|[^a-zA-Z\d])).{8,}$/;
 export const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const REGEX_PHONE = /^\+?[\d\s\-()]{7,20}$/;
 
@@ -20,14 +20,14 @@ export function validateUsername(value) {
 
 /**
  * Valida la contraseña.
- * Reglas: mínimo 8 caracteres, al menos una mayúscula, una minúscula, un número y un carácter especial.
+ * Reglas: mínimo 8 caracteres, al menos una mayúscula y un número o carácter especial.
  */
 export function validatePassword(value) {
   if (!value || value.trim() === '') {
     return 'La contraseña es obligatoria.';
   }
   if (!REGEX_PASSWORD.test(value)) {
-    return 'Mínimo 8 caracteres: una mayúscula, una minúscula, un número y un carácter especial.';
+    return 'Mínimo 8 caracteres, al menos una mayúscula y un número o carácter especial.';
   }
   return null;
 }
