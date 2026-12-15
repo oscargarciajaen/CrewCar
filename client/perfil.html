@@ -489,6 +489,19 @@
         }
       });
 
+      const btnAmigos = document.querySelector('.identity-actions .icon-btn[aria-label="Amigos"]');
+      if (btnAmigos) {
+        btnAmigos.addEventListener('click', () => {
+          window.location.replace('amigos.html');
+        });
+        btnAmigos.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            window.location.replace('amigos.html');
+          }
+        });
+      }
+
       document.querySelectorAll('[data-close-dialog]').forEach((button) => {
         button.addEventListener('click', () => {
           closeDialog(document.getElementById(button.dataset.closeDialog));

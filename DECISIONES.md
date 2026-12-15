@@ -13,3 +13,7 @@ El usuario eligió que registro y cambio de contraseña compartan la norma de co
 2026-12-15 · sprint03-ver-y-editar-perfil · Edición de perfil (usuario, teléfono y foto)
 El usuario eligió ampliar `PATCH /api/auth/me` para persistir `telefono` en MongoDB en lugar de guardarlo en `localStorage`, y comprimir/redimensionar la foto en el cliente con `canvas` antes de enviarla para no saturar el servidor. El cambio de contraseña se conecta desde el cliente a `PATCH /api/auth/password`, manteniendo bcrypt en el servidor y sin guardar datos de perfil en `localStorage`.
 Ayuda de la IA: revisó el contrato de autenticación, el modelo `User`, el límite JSON de Express y las pruebas existentes de perfil.
+
+2026-12-15 · amigos · Amigos, solicitudes y notificaciones
+Se creó una página nueva `client/amigos.html` (redirigida desde el icono de dos personas en `perfil.html`) con buscador de usuarios registrados, tarjetas con botón "Añadir amigo", listado de amigos aceptados y notificaciones recibidas con botones Aceptar/Rechazar. En el backend se añadieron los modelos `Friendship` y `Notification` como colecciones separadas (evitando arrays ilimitados en `User`), y las rutas `GET /api/users?search=`, `POST /api/friends/request`, `GET /api/friends`, `GET /api/notifications` y `PATCH /api/notifications/:id/respond`, todas protegidas con `verifyToken`.
+Ayuda de la IA: diseñó el modelo de datos y los controladores siguiendo el estilo existente.
