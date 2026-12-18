@@ -17,3 +17,7 @@ Ayuda de la IA: revisó el contrato de autenticación, el modelo `User`, el lím
 2026-12-15 · amigos · Amigos, solicitudes y notificaciones
 Se creó una página nueva `client/amigos.html` (redirigida desde el icono de dos personas en `perfil.html`) con buscador de usuarios registrados, tarjetas con botón "Añadir amigo", listado de amigos aceptados y notificaciones recibidas con botones Aceptar/Rechazar. En el backend se añadieron los modelos `Friendship` y `Notification` como colecciones separadas (evitando arrays ilimitados en `User`), y las rutas `GET /api/users?search=`, `POST /api/friends/request`, `GET /api/friends`, `GET /api/notifications` y `PATCH /api/notifications/:id/respond`, todas protegidas con `verifyToken`.
 Ayuda de la IA: diseñó el modelo de datos y los controladores siguiendo el estilo existente.
+
+2026-12-18 · amigos · Eliminar amistad
+Se añadió la ruta `DELETE /api/friends/:userId` (protegida con `verifyToken`) para eliminar una amistad aceptada, borrando también las notificaciones relacionadas con esa amistad. En el frontend, cada tarjeta de "Mis amigos" incluye un botón de eliminar que abre un modal de confirmación personalizado ("¿de verdad quieres eliminar la amistad con 'usuario'?") antes de ejecutar la eliminación.
+Ayuda de la IA: implementó el controlador, la ruta, el helper de API, el modal de confirmación y los estilos siguiendo el estilo existente.
