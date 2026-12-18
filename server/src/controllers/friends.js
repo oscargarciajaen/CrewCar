@@ -171,3 +171,34 @@ export async function respondNotification(req, res) {
     return res.status(500).json({ error: 'Error interno del servidor' });
   }
 }
+
+export async function deleteFriend(req, res) {
+  try {
+    const me = req.user.id;
+    const { userId } = req.params;
+
+    if (!userId || typeof userId !== 'string') {
+      return res.status(400).json({ error: 'Falta el id del usuario' });
+    }
+
+    const amistad = await Friendship.findOne({
+      status: 'accepted',
+      $or: [{ user1: me, user2: userId }, { user1: userId, user2: me }],
+    });
+
+    if (!amistad) {
+      return res.status(404).json({ error: 'No existe amistad con este usuario' });
+    }
+
+    await Friendship.deleteOne({ _id: amistad._id });
+
+    await Notification.deleteMany({
+      relatedId: amistad._id,
+      $or: [{ to: me }, { to: userId }],
+    });
+
+    return res.json({ message: 'Amistad eliminada correctamente' });
+  } catch (error) {
+    return res.status(500).json({ error: 'Error interno del servidor' });
+  }
+}

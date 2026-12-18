@@ -120,6 +120,27 @@
       </nav>
     </div>
 
+    <div class="modal-backdrop" id="confirm-modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="modal-header">
+          <h2 id="confirm-modal-title">Confirmar eliminación</h2>
+          <button
+            type="button"
+            class="icon-btn modal-close"
+            id="confirm-modal-close"
+            aria-label="Cerrar confirmación"
+          >
+            ×
+          </button>
+        </div>
+        <p id="confirm-modal-message" class="confirm-message"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="confirm-modal-cancel">Cancelar</button>
+          <button type="button" class="btn-primary" id="confirm-modal-accept">Sí, eliminar</button>
+        </div>
+      </section>
+    </div>
+
     <script type="module">
       import {
         apiSearchUsers,
@@ -127,6 +148,8 @@
         apiGetFriends,
         apiGetNotifications,
         apiRespondNotification,
+        apiDeleteFriend,
+        showConfirmModal,
         handleSessionExpired,
       } from './src/amigos.js';
       import { getStoredToken, clearStoredSession } from './src/perfil.js';
@@ -254,8 +277,34 @@
         info.appendChild(usernameEl);
         info.appendChild(correoEl);
 
+        const btnEliminar = document.createElement('button');
+        btnEliminar.type = 'button';
+        btnEliminar.className = 'btn-remove-friend';
+        btnEliminar.textContent = 'Eliminar amigo';
+        btnEliminar.addEventListener('click', () => {
+          showConfirmModal(
+            `¿De verdad quieres eliminar la amistad con ${friend.username || 'este usuario'}?`,
+            async () => {
+              const { ok, status } = await apiDeleteFriend(token, friend._id);
+              if (ok) {
+                card.remove();
+                updateCounts();
+              } else if (status === 401) {
+                handleSessionExpired();
+              } else {
+                setMessage(
+                  friendsList,
+                  'No se pudo eliminar la amistad. Inténtalo de nuevo.',
+                  'error'
+                );
+              }
+            }
+          );
+        });
+
         card.appendChild(avatar);
         card.appendChild(info);
+        card.appendChild(btnEliminar);
         return card;
       }
 
@@ -457,6 +506,21 @@
         if (event.key === 'Enter') {
           clearTimeout(debounceTimer);
           searchUsers();
+        }
+      });
+
+      const confirmBackdrop = document.getElementById('confirm-modal-backdrop');
+      const confirmCloseBtn = document.getElementById('confirm-modal-close');
+
+      confirmCloseBtn.addEventListener('click', () => {
+        confirmBackdrop.hidden = true;
+        document.body.classList.remove('modal-open');
+      });
+
+      confirmBackdrop.addEventListener('click', (event) => {
+        if (event.target === confirmBackdrop) {
+          confirmBackdrop.hidden = true;
+          document.body.classList.remove('modal-open');
         }
       });
 
