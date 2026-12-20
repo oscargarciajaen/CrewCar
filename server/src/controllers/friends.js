@@ -4,7 +4,7 @@ import User from '../models/user.js';
 
 function usuarioPublico(user) {
   const obj = user.toObject ? user.toObject() : user;
-  const { contraseña, ...sinPassword } = obj;
+  const { contraseña: _contraseña, ...sinPassword } = obj;
   return sinPassword;
 }
 
@@ -27,7 +27,7 @@ export async function searchUsers(req, res) {
       .limit(20);
 
     return res.json(usuarios.map(usuarioPublico));
-  } catch (error) {
+  } catch {
     return res.status(500).json({ error: 'Error interno del servidor' });
   }
 }
@@ -103,7 +103,7 @@ export async function getFriends(req, res) {
     });
 
     return res.json(amigos);
-  } catch (error) {
+  } catch {
     return res.status(500).json({ error: 'Error interno del servidor' });
   }
 }
@@ -128,7 +128,7 @@ export async function getNotifications(req, res) {
         createdAt: n.createdAt,
       }))
     );
-  } catch (error) {
+  } catch {
     return res.status(500).json({ error: 'Error interno del servidor' });
   }
 }
@@ -167,7 +167,7 @@ export async function respondNotification(req, res) {
     await notificacion.save();
 
     return res.json({ message: action === 'accept' ? 'Solicitud aceptada' : 'Solicitud rechazada' });
-  } catch (error) {
+  } catch {
     return res.status(500).json({ error: 'Error interno del servidor' });
   }
 }
@@ -198,7 +198,7 @@ export async function deleteFriend(req, res) {
     });
 
     return res.json({ message: 'Amistad eliminada correctamente' });
-  } catch (error) {
+  } catch {
     return res.status(500).json({ error: 'Error interno del servidor' });
   }
 }
