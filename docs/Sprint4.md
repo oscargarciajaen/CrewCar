@@ -61,7 +61,7 @@ Si no hay incidencias o cambios, escribid **«No se han identificado»**; no dej
 | 4 | #129 | contribuye con el poder  Ver el listado de recambios de las piezas | mongodb | gonzalo | 1 hora | se habra realizado un pull request a la rama develop |
 | 5 | #133 | contribuye con el Despliegue inicial de la aplicacion | Vercel, Render y atlas| ismael iñiguez | 2 hora | se habra realizado un pull request a la rama develop |
 
-- **¿El trabajo seleccionado es abordable con el tiempo y recursos disponibles?:** sí, el sprint 1 se a realizado en el plazo pedido con sus funcionalidades necesarias
+- **¿El trabajo seleccionado es abordable con el tiempo y recursos disponibles?:** sí, el sprint 4 se a realizado en el plazo pedido con sus funcionalidades necesarias
 - **¿Qué debemos aclarar o dividir antes de empezar?:** Que lo hemos realizado 3 personas
 - **Próxima revisión:** 07/12/2026,se podrá comprobar que los issues se realizaron correctamente
 
