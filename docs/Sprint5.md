@@ -28,9 +28,9 @@
 
 | Trabajo previsto (issue/enlace) | Estado real | Qué se ha realizado | Evidencia comprobable (enlace) | Criterio o resultado verificado |
 | --- | --- | --- | --- | --- |
-|Ver y modificar perfil|Por hacer|[tag3](https://github.com/oscargarciajaen/CrewCar/releases/tag/Sprint3)|Funcionalidad (modificación de perfil de usuario)|
-|añadir amigos|Por hacer|[tag3](https://github.com/oscargarciajaen/CrewCar/releases/tag/Sprint3)|Funcionalidad (adicion de amigos)|
-|Cambiar contraseña |Por hacer|[tag3](https://github.com/oscargarciajaen/CrewCar/releases/tag/Sprint3)|Funcionalidad (cambio de contraseña)|
+|Ver y modificar perfil| Hecho |[tag3](https://github.com/oscargarciajaen/CrewCar/releases/tag/Sprint3)|Funcionalidad (modificación de perfil de usuario)|
+|añadir amigos|Hecho|[tag3](https://github.com/oscargarciajaen/CrewCar/releases/tag/Sprint3)|Funcionalidad (adicion de amigos)|
+|Cambiar contraseña |Hecho|[tag3](https://github.com/oscargarciajaen/CrewCar/releases/tag/Sprint3)|Funcionalidad (cambio de contraseña)|
 |Despliegue inicial con vercel |Hecho|[tag3](https://github.com/oscargarciajaen/CrewCar/releases/tag/Sprint3)|Aplicacion desplegada|
 
 - **Resultado demostrable del ciclo:** Aplicacion con más componentes y funcionalidades.
