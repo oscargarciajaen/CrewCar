@@ -91,6 +91,24 @@ export function getProfilePayload({ username, telefono, imagen }) {
   return payload;
 }
 
+export function getCochePayload({
+  cocheMarca,
+  cocheModelo,
+  cocheAnio,
+  cocheVin,
+  cocheImagen,
+  cocheOrigen,
+}) {
+  const payload = {};
+  if (cocheMarca !== undefined) payload.cocheMarca = cocheMarca;
+  if (cocheModelo !== undefined) payload.cocheModelo = cocheModelo;
+  if (cocheAnio !== undefined) payload.cocheAnio = cocheAnio;
+  if (cocheVin !== undefined) payload.cocheVin = cocheVin;
+  if (cocheImagen !== undefined) payload.cocheImagen = cocheImagen;
+  if (cocheOrigen !== undefined) payload.cocheOrigen = cocheOrigen;
+  return payload;
+}
+
 export function validatePasswordForm({ currentPassword, newPassword, confirmPassword }) {
   const errors = {};
 
@@ -114,6 +132,17 @@ export function validatePasswordForm({ currentPassword, newPassword, confirmPass
 
 export function isSafeImageDataUrl(value) {
   return typeof value === 'string' && SAFE_IMAGE_DATA_URL.test(value);
+}
+
+export function isValidImageUrl(value) {
+  if (typeof value !== 'string') return false;
+  if (SAFE_IMAGE_DATA_URL.test(value)) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:';
+  } catch {
+    return false;
+  }
 }
 
 export function validateImageFile(file) {

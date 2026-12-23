@@ -10,6 +10,7 @@ import {
   getProfilePayload,
   getStoredToken,
   isSafeImageDataUrl,
+  isValidImageUrl,
   saveStoredToken,
   validateImageFile,
   validatePasswordForm,
@@ -205,6 +206,20 @@ describe('Imagen de perfil', () => {
     expect(isSafeImageDataUrl('javascript:alert(1)')).toBe(false);
     expect(isSafeImageDataUrl('https://example.com/foto.png')).toBe(false);
     expect(isSafeImageDataUrl('')).toBe(false);
+  });
+
+  it('isValidImageUrl acepta data URLs y cualquier HTTPS', () => {
+    expect(isValidImageUrl('data:image/png;base64,iVBORw0KGgo=')).toBe(true);
+    expect(isValidImageUrl('data:image/jpeg;base64,/9j/4AAQ')).toBe(true);
+    expect(isValidImageUrl('https://api.auto.dev/photos/WBA3A9C50DF123456')).toBe(true);
+    expect(isValidImageUrl('https://cdn.example.com/foto.jpeg')).toBe(true);
+    expect(isValidImageUrl('https://cdn.example.com/foto.webp')).toBe(true);
+    expect(isValidImageUrl('https://cdn.example.com/foto.gif')).toBe(true);
+    expect(isValidImageUrl('https://cdn.example.com/foto.pdf')).toBe(true);
+    expect(isValidImageUrl('http://inseguro.com/foto.png')).toBe(false);
+    expect(isValidImageUrl('javascript:alert(1)')).toBe(false);
+    expect(isValidImageUrl('')).toBe(false);
+    expect(isValidImageUrl(null)).toBe(false);
   });
 
   it('valida tipo y tamaño del archivo', () => {

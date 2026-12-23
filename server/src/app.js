@@ -1,9 +1,17 @@
 import express from 'express';
+import cors from 'cors';
 import healthRouter from './routes/health.js';
 import authRouter from './routes/auth.js';
 import friendsRouter from './routes/friends.js';
 
 const app = express();
+
+const origenesPermitidos = [
+  'http://localhost:5173',
+  process.env.CORS_ORIGIN || '',
+].filter(Boolean);
+
+app.use(cors({ origin: origenesPermitidos }));
 
 // Body parser global: Node fetch envía el cuerpo como text/plain, no application/json.
 // express.json() lo consumiría sin parsearlo, así que lo leemos manualmente aquí.

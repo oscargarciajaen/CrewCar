@@ -94,10 +94,9 @@
 
         <p class="car-label">Coche del Usuario</p>
 
-        <div class="car-card">
-          <div class="avatar avatar-sm" aria-hidden="true">Foto</div>
-          <span class="car-model">Modelo del Coche</span>
-          <button type="button" class="icon-btn car-edit-btn" aria-label="Modificar coche">
+        <div class="car-card" id="car-card" role="button" tabindex="0" aria-expanded="false" aria-controls="car-details">
+          <span class="car-model" id="coche-modelo">Modelo del Coche</span>
+          <button type="button" class="icon-btn car-edit-btn" aria-label="Modificar coche" id="open-coche-dialog">
             <svg
               width="20"
               height="20"
@@ -113,6 +112,43 @@
               <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
             </svg>
           </button>
+          <svg class="car-expand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <div class="car-details" id="car-details" hidden aria-label="Detalles del coche">
+          <div class="car-details-header">
+            <span class="car-details-title">Detalles del coche</span>
+            <button type="button" class="icon-btn car-details-close" id="close-car-details" aria-label="Cerrar detalles">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="car-details-grid">
+            <div class="car-detail-row">
+              <span class="car-detail-label">Origen</span>
+              <span class="car-detail-value" id="car-detail-origen">—</span>
+            </div>
+            <div class="car-detail-row">
+              <span class="car-detail-label">Marca</span>
+              <span class="car-detail-value" id="car-detail-marca">—</span>
+            </div>
+            <div class="car-detail-row">
+              <span class="car-detail-label">Modelo</span>
+              <span class="car-detail-value" id="car-detail-modelo">—</span>
+            </div>
+            <div class="car-detail-row">
+              <span class="car-detail-label">Año</span>
+              <span class="car-detail-value" id="car-detail-anio">—</span>
+            </div>
+            <div class="car-detail-row">
+              <span class="car-detail-label">VIN</span>
+              <span class="car-detail-value" id="car-detail-vin">—</span>
+            </div>
+          </div>
         </div>
 
         <div class="section-title">
@@ -257,9 +293,11 @@
             </button>
           </div>
 
-          <button type="button" class="link-button" id="open-password-dialog">
-            Cambiar contraseña
-          </button>
+          <div class="modal-footer-link">
+            <button type="button" class="link-button" id="open-password-dialog">
+              Cambiar contraseña
+            </button>
+          </div>
         </form>
       </section>
     </div>
@@ -338,6 +376,83 @@
       </section>
     </div>
 
+    <div class="modal-backdrop" id="coche-dialog" hidden>
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="coche-title"
+      >
+        <div class="modal-header">
+          <h2 id="coche-title">Añadir coche</h2>
+          <button
+            type="button"
+            class="icon-btn modal-close"
+            data-close-dialog="coche-dialog"
+            aria-label="Cerrar coche"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="coche-form" novalidate>
+          <div class="coche-photo-editor">
+            <div
+              class="avatar avatar-lg coche-avatar-preview"
+              id="coche-avatar-preview"
+              aria-hidden="true"
+            >
+              <img id="coche-avatar-img" alt="" hidden />
+              <span id="coche-avatar-placeholder">Foto</span>
+            </div>
+            <label for="coche-photo-input" class="photo-label">Añadir foto</label>
+            <input
+              type="file"
+              id="coche-photo-input"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              class="visually-hidden"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="coche-vin">Número de bastidor (VIN)</label>
+            <input
+              type="text"
+              id="coche-vin"
+              name="cocheVin"
+              class="form-input"
+              maxlength="17"
+              placeholder="17 caracteres"
+            />
+            <span class="error-message" id="coche-vin-error" role="alert"></span>
+          </div>
+
+          <div
+            id="coche-aviso-americana"
+            class="status-message"
+            hidden
+          >
+            La foto no se añadirá automáticamente para coches americanos. Puedes subir la tuya.
+          </div>
+
+          <div class="status-message" id="coche-status" role="status" aria-live="polite"></div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn-primary" id="save-coche-btn">
+              Añadir coche
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              data-close-dialog="coche-dialog"
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
     <script type="module">
       import {
         apiChangePassword,
@@ -348,10 +463,15 @@
         getProfilePayload,
         getStoredToken,
         isSafeImageDataUrl,
+        isValidImageUrl,
         saveStoredToken,
         validatePasswordForm,
         validateProfileForm,
+        getCochePayload,
       } from './src/perfil.js';
+      import {
+        apiDecodeVin,
+      } from './src/coches.js';
 
       let token = getStoredToken();
       let currentUser = null;
@@ -376,6 +496,28 @@
       const editPhotoInput = document.getElementById('edit-photo-input');
       const editAvatarImg = document.getElementById('edit-avatar-img');
       const editAvatarPlaceholder = document.getElementById('edit-avatar-placeholder');
+
+      const cocheDialog = document.getElementById('coche-dialog');
+      const cocheForm = document.getElementById('coche-form');
+      const cocheVin = document.getElementById('coche-vin');
+      const cocheVinError = document.getElementById('coche-vin-error');
+      const cocheStatus = document.getElementById('coche-status');
+      const saveCocheBtn = document.getElementById('save-coche-btn');
+      const cochePhotoInput = document.getElementById('coche-photo-input');
+      const cocheAvatarImg = document.getElementById('coche-avatar-img');
+      const cocheAvatarPlaceholder = document.getElementById('coche-avatar-placeholder');
+      const cocheModeloEl = document.getElementById('coche-modelo');
+      const carCard = document.getElementById('car-card');
+      const carDetails = document.getElementById('car-details');
+      const closeCarDetails = document.getElementById('close-car-details');
+      const carDetailOrigen = document.getElementById('car-detail-origen');
+      const carDetailMarca = document.getElementById('car-detail-marca');
+      const carDetailModelo = document.getElementById('car-detail-modelo');
+      const carDetailAnio = document.getElementById('car-detail-anio');
+      const carDetailVin = document.getElementById('car-detail-vin');
+
+      let cocheImagenSeleccionada = null;
+      let carDetailsExpanded = false;
 
       const passwordDialog = document.getElementById('change-password-dialog');
       const passwordForm = document.getElementById('change-password-form');
@@ -407,7 +549,7 @@
       }
 
       function renderAvatar(imageEl, placeholderEl, dataUrl) {
-        if (isSafeImageDataUrl(dataUrl)) {
+        if (isValidImageUrl(dataUrl)) {
           imageEl.src = dataUrl;
           imageEl.hidden = false;
           placeholderEl.hidden = true;
@@ -437,7 +579,7 @@
 
       function closeDialog(dialog) {
         dialog.hidden = true;
-        if (editDialog.hidden && passwordDialog.hidden) {
+        if (editDialog.hidden && passwordDialog.hidden && cocheDialog.hidden) {
           document.body.classList.remove('modal-open');
         }
       }
@@ -520,7 +662,9 @@
         if (event.key !== 'Escape') {
           return;
         }
-        if (!passwordDialog.hidden) {
+        if (!cocheDialog.hidden) {
+          closeDialog(cocheDialog);
+        } else if (!passwordDialog.hidden) {
           closeDialog(passwordDialog);
         } else if (!editDialog.hidden) {
           closeDialog(editDialog);
@@ -596,6 +740,181 @@
 
       document.getElementById('open-password-dialog').addEventListener('click', openPasswordDialog);
 
+      function renderCoche(user) {
+        const tieneCoche = Boolean(user.cocheMarca || user.cocheModelo || user.cocheVin);
+        const marca = String(user.cocheMarca || '').trim();
+        const modelo = String(user.cocheModelo || '').trim();
+        const anio = user.cocheAnio ? ` ${user.cocheAnio}` : '';
+
+        cocheModeloEl.textContent = tieneCoche ? `${marca} ${modelo}${anio}`.trim() || 'Modelo del Coche' : 'Modelo del Coche';
+
+        carDetailOrigen.textContent = user.cocheOrigen ? (user.cocheOrigen === 'americana' ? 'Americana' : 'Europea') : '—';
+        carDetailMarca.textContent = marca || '—';
+        carDetailModelo.textContent = modelo || '—';
+        carDetailAnio.textContent = user.cocheAnio ? String(user.cocheAnio) : '—';
+        carDetailVin.textContent = user.cocheVin || '—';
+
+        carCard.style.display = tieneCoche ? 'flex' : 'none';
+        if (!tieneCoche) {
+          closeCarDetailsPanel();
+        }
+      }
+
+      function toggleCarDetails() {
+        carDetailsExpanded = !carDetailsExpanded;
+        carDetails.hidden = !carDetailsExpanded;
+        carCard.setAttribute('aria-expanded', carDetailsExpanded);
+        carCard.classList.toggle('expanded', carDetailsExpanded);
+      }
+
+      function closeCarDetailsPanel() {
+        carDetailsExpanded = false;
+        carDetails.hidden = true;
+        carCard.setAttribute('aria-expanded', 'false');
+        carCard.classList.remove('expanded');
+      }
+
+      function clearCocheErrors() {
+        setFieldError(cocheVin, cocheVinError, '');
+        setMessage(cocheStatus, '');
+      }
+
+      function openCocheDialog() {
+        if (!currentUser) {
+          return;
+        }
+        cocheImagenSeleccionada = undefined;
+        cochePhotoInput.value = '';
+        cocheVin.value = currentUser.cocheVin || '';
+        renderAvatar(cocheAvatarImg, cocheAvatarPlaceholder, currentUser.cocheImagen);
+        clearCocheErrors();
+        openDialog(cocheDialog, cocheVin);
+      }
+
+      cochePhotoInput.addEventListener('change', async (event) => {
+        const file = event.target.files?.[0];
+        if (!file) {
+          return;
+        }
+
+        setMessage(cocheStatus, 'Procesando imagen...');
+        try {
+          const compressed = await compressImageFile(file);
+          cocheImagenSeleccionada = compressed;
+          renderAvatar(cocheAvatarImg, cocheAvatarPlaceholder, compressed);
+          setMessage(cocheStatus, '');
+        } catch (error) {
+          cochePhotoInput.value = '';
+          setMessage(cocheStatus, error.message || 'No se pudo procesar la imagen.', 'error');
+        }
+      });
+
+      cocheForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        clearCocheErrors();
+
+        const vin = cocheVin.value.trim();
+        if (!vin) {
+          setFieldError(cocheVin, cocheVinError, 'El número de bastidor es obligatorio.');
+          return;
+        }
+        if (!/^[A-HJ-NPR-Z0-9]{17}$/i.test(vin)) {
+          setFieldError(cocheVin, cocheVinError, 'El número de bastidor no es válido.');
+          return;
+        }
+
+        // Decodificar VIN automáticamente
+        saveCocheBtn.disabled = true;
+        saveCocheBtn.textContent = 'Buscando...';
+
+        let decodeData;
+        try {
+          setMessage(cocheStatus, '');
+          console.log('[DEBUG] Decodificando VIN automático:', vin);
+          const { ok, status, data } = await apiDecodeVin(vin, { token });
+          console.log('[DEBUG] Respuesta decode auto:', { ok, status, data });
+          if (!ok || !data) {
+            console.error('[DEBUG] Decode failed:', data);
+            setMessage(cocheStatus, data?.error || 'No se pudo decodificar el VIN.', 'error');
+            saveCocheBtn.disabled = false;
+            saveCocheBtn.textContent = 'Añadir coche';
+            return;
+          }
+          decodeData = data;
+        } catch (err) {
+          console.error('[DEBUG] Catch decode error:', err);
+          setMessage(cocheStatus, 'No se pudo conectar con la API. Inténtalo de nuevo.', 'error');
+          saveCocheBtn.disabled = false;
+          saveCocheBtn.textContent = 'Añadir coche';
+          return;
+        }
+
+        saveCocheBtn.textContent = 'Guardando...';
+
+        const cocheData = {
+          cocheVin: vin,
+          cocheOrigen: decodeData.origen || 'europea',
+          cocheImagen: decodeData.imagen || undefined,
+          cocheMarca: decodeData.marca || '',
+          cocheModelo: decodeData.modelo || '',
+          cocheAnio: decodeData.anio ? Number(decodeData.anio) : undefined,
+        };
+
+        saveCocheBtn.disabled = true;
+        saveCocheBtn.textContent = 'Guardando...';
+
+        try {
+          const payload = getCochePayload(cocheData);
+          console.log('[DEBUG] Enviando payload:', payload);
+          const { ok, status, data } = await apiUpdateProfile(token, payload);
+          console.log('[DEBUG] Respuesta save:', { ok, status, data });
+
+          if (ok) {
+            console.log('[DEBUG] Save OK, data.user:', data.user);
+            currentUser = data.user;
+            if (data.token) {
+              token = data.token;
+              saveStoredToken(token);
+            }
+            renderCoche(currentUser);
+            setMessage(cocheStatus, 'Coche añadido correctamente.', 'success');
+            saveCocheBtn.textContent = 'Coche guardado';
+            setTimeout(() => {
+              saveCocheBtn.textContent = 'Añadir coche';
+            }, 2000);
+          } else if (status === 401) {
+            handleSessionExpired();
+          } else {
+            console.error('[DEBUG] Save error:', data);
+            setMessage(cocheStatus, data.error || 'No se pudo guardar el coche.', 'error');
+          }
+        } catch (err) {
+          console.error('[DEBUG] Catch error:', err);
+          setMessage(cocheStatus, 'No se pudo conectar con el servidor. Inténtalo de nuevo.', 'error');
+        } finally {
+          saveCocheBtn.disabled = false;
+          saveCocheBtn.textContent = 'Añadir coche';
+        }
+      });
+
+      document.getElementById('open-coche-dialog').addEventListener('click', (event) => {
+        event.stopPropagation();
+        openCocheDialog();
+      });
+
+      carCard.addEventListener('click', toggleCarDetails);
+      carCard.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          toggleCarDetails();
+        }
+      });
+
+      closeCarDetails.addEventListener('click', (event) => {
+        event.stopPropagation();
+        closeCarDetailsPanel();
+      });
+
       passwordForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         clearPasswordErrors();
@@ -668,6 +987,7 @@
           if (ok) {
             currentUser = data.user;
             renderUser(currentUser);
+            renderCoche(currentUser);
             setMessage(profileStatus, '');
           } else if (status === 401) {
             handleSessionExpired();
