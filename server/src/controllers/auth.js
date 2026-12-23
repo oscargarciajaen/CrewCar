@@ -106,14 +106,33 @@ export async function me(req, res) {
   }
 }
 
+const REGEX_VIN = /^[A-HJ-NPR-Z0-9]{17}$/i;
+
 export async function updateProfile(req, res) {
   try {
-    const { username, imagen, telefono } = req.body || {};
+    const {
+      username,
+      imagen,
+      telefono,
+      cocheMarca,
+      cocheModelo,
+      cocheAnio,
+      cocheVin,
+      cocheImagen,
+      cocheOrigen,
+    } = req.body || {};
+
     const hasUsername = username !== undefined;
     const hasImagen = imagen !== undefined;
     const hasTelefono = telefono !== undefined;
+    const hasCoche = cocheMarca !== undefined
+      || cocheModelo !== undefined
+      || cocheAnio !== undefined
+      || cocheVin !== undefined
+      || cocheImagen !== undefined
+      || cocheOrigen !== undefined;
 
-    if (!hasUsername && !hasImagen && !hasTelefono) {
+    if (!hasUsername && !hasImagen && !hasTelefono && !hasCoche) {
       return res.status(400).json({ error: 'No hay campos para actualizar' });
     }
 
@@ -153,6 +172,44 @@ export async function updateProfile(req, res) {
         return res.status(400).json({ error: 'El telefono no es valido' });
       }
       user.telefono = telefonoNormalizado === '' ? undefined : telefonoNormalizado;
+    }
+
+    if (hasCoche) {
+      if (cocheOrigen !== undefined && !['americana', 'europea'].includes(cocheOrigen)) {
+        return res.status(400).json({ error: 'El origen del coche no es valido' });
+      }
+
+      if (cocheVin !== undefined) {
+        if (typeof cocheVin !== 'string' || !REGEX_VIN.test(cocheVin.trim())) {
+          return res.status(400).json({ error: 'El numero de bastidor no es valido' });
+        }
+        user.cocheVin = cocheVin.trim();
+      }
+
+      if (cocheMarca !== undefined) {
+        const marca = typeof cocheMarca === 'string' ? cocheMarca.trim() : undefined;
+        user.cocheMarca = marca === '' ? undefined : marca;
+      }
+
+      if (cocheModelo !== undefined) {
+        const modelo = typeof cocheModelo === 'string' ? cocheModelo.trim() : undefined;
+        user.cocheModelo = modelo === '' ? undefined : modelo;
+      }
+
+      if (cocheAnio !== undefined) {
+        if (cocheAnio !== null && isNaN(Number(cocheAnio))) {
+          return res.status(400).json({ error: 'El año del coche no es valido' });
+        }
+        user.cocheAnio = cocheAnio === null || cocheAnio === '' ? undefined : Number(cocheAnio);
+      }
+
+      if (cocheImagen !== undefined) {
+        user.cocheImagen = typeof cocheImagen === 'string' ? cocheImagen : undefined;
+      }
+
+      if (cocheOrigen !== undefined) {
+        user.cocheOrigen = cocheOrigen;
+      }
     }
 
     await user.save();
@@ -202,5 +259,44 @@ export async function changePassword(req, res) {
     return res.json({ message: 'Contraseña actualizada correctamente' });
   } catch {
     return res.status(500).json({ error: 'Error interno del servidor' });
+  }
+}
+
+export async function decodeVinEuropea(req, res) {
+  try {
+    const { vin } = req.params;
+    const apiKey = process.env.API_EUROPEA_KEY;
+
+    if (!apiKey) {
+      return res.status(500).json({ error: 'API key europea no configurada en servidor' });
+    }
+
+    if (!vin || !/^[A-HJ-NPR-Z0-9]{17}$/i.test(vin)) {
+      return res.status(400).json({ error: 'VIN inválido' });
+    }
+
+    const url = `https://api.auto.dev/vin/${encodeURIComponent(vin)}`;
+    const response = await fetch(url, {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.make || !data.model) {
+      return res.status(response.ok ? 404 : response.status).json({
+        error: data.error?.message || 'No se pudo decodificar el VIN',
+      });
+    }
+
+    const normalized = {
+      marca: data.make || '',
+      modelo: data.model || '',
+      anio: data.year ? String(data.year) : '',
+      imagen: '',
+    };
+
+    return res.json(normalized);
+  } catch {
+    return res.status(500).json({ error: 'Error consultando API europea' });
   }
 }

@@ -184,3 +184,89 @@ describe('PATCH /api/auth/me', () => {
     expect(res.body.error).toContain('no encontrado');
   });
 });
+
+describe('PATCH /api/auth/me - coche', () => {
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    User.__clearDb();
+    await User.create({
+      _id: 'mock-id-profile',
+      username: 'juan',
+      correo: 'juan@example.com',
+      contraseña: 'hash-guardado',
+    });
+  });
+
+  it('guarda coche europeo con imagen de la API', async () => {
+    const res = await request(app)
+      .patch('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenValido}`)
+      .send({
+        cocheMarca: 'BMW',
+        cocheModelo: 'Serie 3',
+        cocheAnio: 2020,
+        cocheVin: 'WBA3A9C50DF123456',
+        cocheImagen: 'https://api.auto.dev/example/foto.jpg',
+        cocheOrigen: 'europea',
+      });
+
+    expect(res.status).toBe(200);
+    expect(res.body.user.cocheMarca).toBe('BMW');
+    expect(res.body.user.cocheModelo).toBe('Serie 3');
+    expect(res.body.user.cocheAnio).toBe(2020);
+    expect(res.body.user.cocheVin).toBe('WBA3A9C50DF123456');
+    expect(res.body.user.cocheImagen).toBe('https://api.auto.dev/example/foto.jpg');
+    expect(res.body.user.cocheOrigen).toBe('europea');
+  });
+
+  it('guarda coche americano sin imagen', async () => {
+    const res = await request(app)
+      .patch('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenValido}`)
+      .send({
+        cocheMarca: 'Ford',
+        cocheModelo: 'Mustang',
+        cocheAnio: 2018,
+        cocheVin: '1FA6P8TH0E5123456',
+        cocheOrigen: 'americana',
+      });
+
+    expect(res.status).toBe(200);
+    expect(res.body.user.cocheMarca).toBe('Ford');
+    expect(res.body.user.cocheModelo).toBe('Mustang');
+    expect(res.body.user.cocheAnio).toBe(2018);
+    expect(res.body.user.cocheVin).toBe('1FA6P8TH0E5123456');
+    expect(res.body.user.cocheImagen).toBeUndefined();
+    expect(res.body.user.cocheOrigen).toBe('americana');
+  });
+
+  it('responde 400 cuando el origen no es valido', async () => {
+    const res = await request(app)
+      .patch('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenValido}`)
+      .send({ cocheOrigen: 'asiatica' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toContain('origen');
+  });
+
+  it('responde 400 cuando el numero de bastidor no tiene 17 caracteres', async () => {
+    const res = await request(app)
+      .patch('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenValido}`)
+      .send({ cocheVin: 'corto' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toContain('bastidor');
+  });
+
+  it('responde 400 cuando el año no es numero', async () => {
+    const res = await request(app)
+      .patch('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenValido}`)
+      .send({ cocheVin: '1FA6P8TH0E5123456', cocheAnio: 'no-es-numero' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toContain('año');
+  });
+});

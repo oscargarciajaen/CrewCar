@@ -1,6 +1,10 @@
 import jwt from 'jsonwebtoken';
 
 export function verifyToken(req, res, next) {
+  if (req.method === 'OPTIONS') {
+    return next();
+  }
+
   const authHeader = req.headers.authorization || '';
   const parts = authHeader.split(' ');
 
